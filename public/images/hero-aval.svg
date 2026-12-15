@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="A traditional brass uruli bowl filled with fresh ivory aval flakes on a green banana leaf, beside small bowls of grated coconut, palm jaggery, and roasted peanuts">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7EBD8"/>
+      <stop offset="55%" stop-color="#EFE0C6"/>
+      <stop offset="100%" stop-color="#E3CEAE"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="52%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FFF9EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A8A45"/>
+      <stop offset="50%" stop-color="#356F36"/>
+      <stop offset="100%" stop-color="#255428"/>
+    </linearGradient>
+    <linearGradient id="brassBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A6414"/>
+      <stop offset="28%" stop-color="#E3B14C"/>
+      <stop offset="55%" stop-color="#F6D585"/>
+      <stop offset="82%" stop-color="#C68723"/>
+      <stop offset="100%" stop-color="#87540F"/>
+    </linearGradient>
+    <linearGradient id="brassRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B87A1E"/>
+      <stop offset="50%" stop-color="#FCE09B"/>
+      <stop offset="100%" stop-color="#A16815"/>
+    </linearGradient>
+    <radialGradient id="avalPile" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="70%" stop-color="#F5EAD6"/>
+      <stop offset="100%" stop-color="#E2CEAE"/>
+    </radialGradient>
+    <pattern id="kolamDots" width="48" height="48" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="24" r="2" fill="#8C2D19" opacity="0.09"/>
+      <circle cx="0" cy="0" r="1.5" fill="#B57614" opacity="0.1"/>
+      <circle cx="48" cy="0" r="1.5" fill="#B57614" opacity="0.1"/>
+      <circle cx="0" cy="48" r="1.5" fill="#B57614" opacity="0.1"/>
+      <circle cx="48" cy="48" r="1.5" fill="#B57614" opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <!-- Warm tabletop backdrop -->
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+  <rect width="1200" height="800" fill="url(#kolamDots)"/>
+  <rect width="1200" height="800" fill="url(#sunGlow)"/>
+
+  <!-- Subtle traditional border arch -->
+  <rect x="28" y="28" width="1144" height="744" rx="24" fill="none" stroke="#C59341" stroke-width="2" opacity="0.38"/>
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#8C2D19" stroke-width="1" stroke-dasharray="6 6" opacity="0.24"/>
+
+  <!-- Banana leaf -->
+  <g transform="translate(600 470)">
+    <ellipse cx="0" cy="42" rx="450" ry="185" fill="#24170E" opacity="0.14"/>
+    <path d="M-440 15 C-390 -115 -190 -175 20 -170 C240 -165 405 -95 450 5 C410 120 230 180 15 178 C-195 176 -385 115 -440 15 Z" fill="url(#leafGrad)"/>
+    <path d="M-430 14 Q0 0 442 6" fill="none" stroke="#76B369" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+    <g stroke="#68A35C" stroke-width="2" opacity="0.35" fill="none">
+      <path d="M-280 9 Q-260 -80 -210 -128"/>
+      <path d="M-160 6 Q-145 -98 -95 -148"/>
+      <path d="M-35 4 Q-20 -105 20 -152"/>
+      <path d="M90 3 Q105 -95 145 -140"/>
+      <path d="M215 4 Q230 -80 270 -116"/>
+      <path d="M-260 12 Q-245 92 -195 135"/>
+      <path d="M-140 9 Q-125 105 -75 152"/>
+      <path d="M-15 8 Q0 110 45 156"/>
+      <path d="M110 7 Q125 98 175 140"/>
+      <path d="M235 8 Q250 82 295 112"/>
+    </g>
+  </g>
+
+  <!-- Left katori: Grated Coconut -->
+  <g transform="translate(235 475)">
+    <ellipse cx="0" cy="44" rx="92" ry="30" fill="#1F130B" opacity="0.22"/>
+    <path d="M-85 -8 C-82 44 -48 64 0 64 C48 64 82 44 85 -8 Z" fill="url(#brassBody)"/>
+    <ellipse cx="0" cy="-8" rx="85" ry="26" fill="url(#brassRim)"/>
+    <ellipse cx="0" cy="-8" rx="74" ry="20" fill="#FAF6EE"/>
+    <path d="M-64 -8 C-52 -36 -18 -46 0 -46 C22 -46 54 -36 64 -8 C46 8 -46 8 -64 -8 Z" fill="#FFFDF9"/>
+    <!-- Coconut texture shreds -->
+    <g stroke="#E3D6C3" stroke-width="2.2" stroke-linecap="round">
+      <path d="M-36 -18 L-24 -24"/><path d="M-12 -32 L4 -28"/><path d="M18 -26 L34 -20"/>
+      <path d="M-42 -8 L-26 -10"/><path d="M-10 -14 L8 -16"/><path d="M22 -12 L40 -8"/>
+      <path d="M-22 -22 L-8 -16"/><path d="M8 -36 L20 -30"/>
+    </g>
+  </g>
+
+  <!-- Right katori: Palm Jaggery & Peanuts -->
+  <g transform="translate(955 470)">
+    <ellipse cx="0" cy="44" rx="92" ry="30" fill="#1F130B" opacity="0.22"/>
+    <path d="M-85 -8 C-82 44 -48 64 0 64 C48 64 82 44 85 -8 Z" fill="url(#brassBody)"/>
+    <ellipse cx="0" cy="-8" rx="85" ry="26" fill="url(#brassRim)"/>
+    <ellipse cx="0" cy="-8" rx="74" ry="20" fill="#5D3418"/>
+    <!-- Jaggery chunks -->
+    <polygon points="-42,-6 -24,-34 6,-30 14,-6" fill="#9E5620"/>
+    <polygon points="-24,-34 6,-30 18,-18 -10,-16" fill="#BA6B2C"/>
+    <polygon points="8,-10 22,-32 50,-22 44,-2" fill="#8A4818"/>
+    <polygon points="-14,-4 10,-22 32,-6 12,8" fill="#B26427"/>
+    <!-- Roasted peanuts -->
+    <ellipse cx="-38" cy="2" rx="11" ry="7" transform="rotate(-18 -38 2)" fill="#D7A169"/>
+    <ellipse cx="32" cy="4" rx="10" ry="6.5" transform="rotate(24 32 4)" fill="#CA9057"/>
+  </g>
+
+  <!-- Center Hero Brass Uruli Bowl with Aval -->
+  <g transform="translate(600 410)">
+    <ellipse cx="0" cy="142" rx="260" ry="58" fill="#1D120A" opacity="0.26"/>
+    <!-- Brass handles -->
+    <path d="M-235 -10 C-278 -14 -282 32 -232 34" fill="none" stroke="#C68723" stroke-width="14" stroke-linecap="round"/>
+    <path d="M235 -10 C278 -14 282 32 232 34" fill="none" stroke="#C68723" stroke-width="14" stroke-linecap="round"/>
+    <!-- Bowl body -->
+    <path d="M-240 -20 C-236 105 -140 148 0 148 C140 148 236 105 240 -20 Z" fill="url(#brassBody)"/>
+    <path d="M-228 24 C-160 64 160 64 228 24" fill="none" stroke="#8C5912" stroke-width="3" opacity="0.45"/>
+    <!-- Bowl rim -->
+    <ellipse cx="0" cy="-20" rx="242" ry="68" fill="url(#brassRim)"/>
+    <ellipse cx="0" cy="-20" rx="218" ry="56" fill="#6F4413"/>
+
+    <!-- Heaped Aval mound -->
+    <path d="M-210 -22 C-196 -110 -95 -148 0 -150 C98 -152 198 -108 210 -22 C170 28 -170 28 -210 -22 Z" fill="url(#avalPile)"/>
+
+    <!-- Individual textured rice flakes -->
+    <g>
+      <ellipse cx="-120" cy="-42" rx="18" ry="8" transform="rotate(-24 -120 -42)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-82" cy="-76" rx="19" ry="8.5" transform="rotate(14 -82 -76)" fill="#F9F1E2" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-34" cy="-98" rx="17" ry="8" transform="rotate(-12 -34 -98)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="24" cy="-104" rx="20" ry="8.5" transform="rotate(18 24 -104)" fill="#FBF5EA" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="78" cy="-84" rx="18" ry="8" transform="rotate(-20 78 -84)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="128" cy="-46" rx="19" ry="8" transform="rotate(26 128 -46)" fill="#F6EBD8" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-146" cy="-14" rx="17" ry="7.5" transform="rotate(10 -146 -14)" fill="#FBF4E7" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-96" cy="-24" rx="20" ry="8.5" transform="rotate(-14 -96 -24)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-44" cy="-48" rx="18" ry="8.5" transform="rotate(22 -44 -48)" fill="#F7EDDC" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="4" cy="-58" rx="21" ry="9" transform="rotate(-8 4 -58)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="56" cy="-44" rx="18" ry="8" transform="rotate(15 56 -44)" fill="#F8EFE0" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="104" cy="-22" rx="19" ry="8" transform="rotate(-22 104 -22)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="152" cy="-12" rx="17" ry="7.5" transform="rotate(12 152 -12)" fill="#F5E8D3" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-68" cy="2" rx="19" ry="8" transform="rotate(8 -68 2)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-14" cy="-8" rx="20" ry="8.5" transform="rotate(-16 -14 -8)" fill="#FBF4E7" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="42" cy="-4" rx="19" ry="8" transform="rotate(20 42 -4)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="94" cy="4" rx="18" ry="7.5" transform="rotate(-10 94 4)" fill="#F7EDDC" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="0" cy="-122" rx="17" ry="7.5" transform="rotate(6 0 -122)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="-52" cy="-118" rx="15" ry="7" transform="rotate(-26 -52 -118)" fill="#FBF4E7" stroke="#DEC9A8" stroke-width="1.2"/>
+      <ellipse cx="52" cy="-116" rx="16" ry="7" transform="rotate(24 52 -116)" fill="#FFFDF9" stroke="#DEC9A8" stroke-width="1.2"/>
+    </g>
+
+    <!-- Fresh curry leaf sprig on top -->
+    <g transform="translate(8 -118) rotate(-14)">
+      <path d="M-32 10 Q0 2 34 -8" fill="none" stroke="#366E2E" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="-14" cy="-1" rx="11" ry="5.5" transform="rotate(-32 -14 -1)" fill="#4D8E3E"/>
+      <ellipse cx="4" cy="-6" rx="12" ry="5.5" transform="rotate(-24 4 -6)" fill="#3F7E34"/>
+      <ellipse cx="22" cy="-11" rx="10" ry="5" transform="rotate(-14 22 -11)" fill="#589B47"/>
+      <ellipse cx="-2" cy="11" rx="10" ry="5" transform="rotate(28 -2 11)" fill="#4D8E3E"/>
+      <ellipse cx="16" cy="5" rx="10" ry="5" transform="rotate(22 16 5)" fill="#3F7E34"/>
+    </g>
+  </g>
+
+  <!-- Loose scattered flakes & mustard seeds on banana leaf -->
+  <g transform="translate(600 570)">
+    <ellipse cx="-145" cy="12" rx="13" ry="6" transform="rotate(22 -145 12)" fill="#FAF3E5"/>
+    <ellipse cx="-118" cy="28" rx="11" ry="5" transform="rotate(-18 -118 28)" fill="#FFFDF9"/>
+    <ellipse cx="132" cy="18" rx="12" ry="5.5" transform="rotate(-25 132 18)" fill="#FAF3E5"/>
+    <ellipse cx="164" cy="6" rx="11" ry="5" transform="rotate(15 164 6)" fill="#FFFDF9"/>
+    <circle cx="-86" cy="24" r="3.5" fill="#2A1C16"/>
+    <circle cx="-72" cy="34" r="3" fill="#2A1C16"/>
+    <circle cx="96" cy="28" r="3.5" fill="#2A1C16"/>
+    <circle cx="110" cy="36" r="2.8" fill="#2A1C16"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Whole-grain brown rice aval flakes in a cream stoneware bowl">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF4E8"/>
+      <stop offset="100%" stop-color="#E7D6B9"/>
+    </linearGradient>
+    <linearGradient id="stoneware" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D4C2A5"/>
+      <stop offset="50%" stop-color="#F4EAD9"/>
+      <stop offset="100%" stop-color="#C4AF8E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg4)"/>
+  <circle cx="300" cy="215" r="170" fill="#FFFDF9" opacity="0.55"/>
+  <ellipse cx="300" cy="322" rx="182" ry="40" fill="#24170E" opacity="0.16"/>
+  <!-- Stoneware bowl -->
+  <path d="M126 212 C134 304 196 334 300 334 C404 334 466 304 474 212 Z" fill="url(#stoneware)" stroke="#B79E7B" stroke-width="2"/>
+  <ellipse cx="300" cy="212" rx="174" ry="48" fill="#EFE2CD" stroke="#B79E7B" stroke-width="2"/>
+  <ellipse cx="300" cy="212" rx="158" ry="38" fill="#8C6B43"/>
+  <!-- Warm tan brown rice aval -->
+  <path d="M148 208 C166 132 228 108 300 108 C372 108 434 132 452 208 C402 242 198 242 148 208 Z" fill="#CFA874"/>
+  <g stroke="#9D7747" stroke-width="1.1">
+    <ellipse cx="215" cy="184" rx="19" ry="8.5" transform="rotate(-18 215 184)" fill="#DCBA89"/>
+    <ellipse cx="264" cy="158" rx="20" ry="9" transform="rotate(12 264 158)" fill="#E3C395"/>
+    <ellipse cx="320" cy="152" rx="20" ry="9" transform="rotate(-14 320 152)" fill="#D2AC79"/>
+    <ellipse cx="374" cy="180" rx="19" ry="8.5" transform="rotate(20 374 180)" fill="#DFBE8E"/>
+    <ellipse cx="186" cy="208" rx="18" ry="8" transform="rotate(14 186 208)" fill="#C9A06C"/>
+    <ellipse cx="242" cy="198" rx="20" ry="9" transform="rotate(-10 242 198)" fill="#E2C293"/>
+    <ellipse cx="300" cy="188" rx="21" ry="9.5" transform="rotate(6 300 188)" fill="#D8B380"/>
+    <ellipse cx="354" cy="202" rx="20" ry="8.5" transform="rotate(-16 354 202)" fill="#CFA773"/>
+    <ellipse cx="408" cy="204" rx="18" ry="8" transform="rotate(14 408 204)" fill="#DFBE8E"/>
+    <ellipse cx="296" cy="130" rx="18" ry="8" transform="rotate(-8 296 130)" fill="#E4C698"/>
+    <ellipse cx="268" cy="220" rx="19" ry="8.5" transform="rotate(8 268 220)" fill="#D7B17E"/>
+    <ellipse cx="326" cy="220" rx="19" ry="8.5" transform="rotate(-10 326 220)" fill="#E0C091"/>
+  </g>
+  <!-- Toasted cashews & cumin accent -->
+  <path d="M412 344 C418 334 434 334 438 344 C434 352 422 350 418 345 Z" fill="#E8C68A" stroke="#BA9252" stroke-width="1"/>
+  <path d="M444 352 C450 342 464 342 468 352 C464 360 452 358 448 353 Z" fill="#E8C68A" stroke="#BA9252" stroke-width="1"/>
+</svg>

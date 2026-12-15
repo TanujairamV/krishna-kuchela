@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Traditional red rice aval flakes in an earthy dark clay bowl with palm jaggery">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8EDE0"/>
+      <stop offset="100%" stop-color="#E5CCB0"/>
+    </linearGradient>
+    <linearGradient id="darkClay" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3E2820"/>
+      <stop offset="50%" stop-color="#614236"/>
+      <stop offset="100%" stop-color="#332019"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg3)"/>
+  <circle cx="300" cy="215" r="170" fill="#FFFDF8" opacity="0.5"/>
+  <ellipse cx="300" cy="324" rx="184" ry="42" fill="#24170E" opacity="0.18"/>
+  <!-- Dark clay bowl -->
+  <path d="M124 210 C132 306 196 336 300 336 C404 336 468 306 476 210 Z" fill="url(#darkClay)"/>
+  <ellipse cx="300" cy="210" rx="176" ry="50" fill="#6D4B3D"/>
+  <ellipse cx="300" cy="210" rx="160" ry="40" fill="#2D1C16"/>
+  <!-- Red rice aval mound -->
+  <path d="M148 206 C165 130 228 106 300 106 C372 106 435 130 452 206 C402 242 198 242 148 206 Z" fill="#BC5F4B"/>
+  <!-- Brick-red & cream-flecked red rice flakes -->
+  <g stroke="#7C3424" stroke-width="1.1">
+    <ellipse cx="212" cy="184" rx="19" ry="8.5" transform="rotate(-20 212 184)" fill="#C66752"/>
+    <ellipse cx="262" cy="156" rx="20" ry="9" transform="rotate(14 262 156)" fill="#D27862"/>
+    <ellipse cx="318" cy="150" rx="20" ry="9" transform="rotate(-12 318 150)" fill="#B85642"/>
+    <ellipse cx="372" cy="178" rx="19" ry="8.5" transform="rotate(22 372 178)" fill="#CE735E"/>
+    <ellipse cx="184" cy="208" rx="18" ry="8" transform="rotate(12 184 208)" fill="#AE4E3B"/>
+    <ellipse cx="242" cy="198" rx="21" ry="9" transform="rotate(-14 242 198)" fill="#D47D68"/>
+    <ellipse cx="300" cy="186" rx="21" ry="9.5" transform="rotate(8 300 186)" fill="#C4634F"/>
+    <ellipse cx="354" cy="202" rx="20" ry="9" transform="rotate(-18 354 202)" fill="#B65541"/>
+    <ellipse cx="408" cy="204" rx="18" ry="8" transform="rotate(16 408 204)" fill="#CA6D58"/>
+    <ellipse cx="296" cy="128" rx="18" ry="8" transform="rotate(-6 296 128)" fill="#D07660"/>
+    <ellipse cx="268" cy="220" rx="19" ry="8.5" transform="rotate(10 268 220)" fill="#C05D49"/>
+    <ellipse cx="326" cy="220" rx="19" ry="8.5" transform="rotate(-10 326 220)" fill="#D37A65"/>
+  </g>
+  <!-- Palm jaggery cube + cardamom pods -->
+  <g transform="translate(158 326)">
+    <polygon points="-24,14 -8,-10 22,-4 12,20" fill="#9E5620"/>
+    <polygon points="-8,-10 22,-4 30,8 4,6" fill="#BA6B2C"/>
+  </g>
+  <ellipse cx="434" cy="342" rx="11" ry="6" transform="rotate(-24 434 342)" fill="#7D9854"/>
+  <ellipse cx="454" cy="350" rx="10" ry="5.5" transform="rotate(18 454 350)" fill="#6B8544"/>
+</svg>

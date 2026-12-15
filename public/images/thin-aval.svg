@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Delicate thin white aval flakes in a terracotta bowl with roasted peanuts">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF1E3"/>
+      <stop offset="100%" stop-color="#E7D3B5"/>
+    </linearGradient>
+    <linearGradient id="clay2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A3520"/>
+      <stop offset="45%" stop-color="#BA5437"/>
+      <stop offset="100%" stop-color="#762B18"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg2)"/>
+  <circle cx="300" cy="215" r="170" fill="#FFFDF9" opacity="0.55"/>
+  <ellipse cx="300" cy="322" rx="180" ry="40" fill="#24170E" opacity="0.18"/>
+  <!-- Terracotta bowl -->
+  <path d="M126 210 C134 304 196 334 300 334 C404 334 466 304 474 210 Z" fill="url(#clay2)"/>
+  <ellipse cx="300" cy="210" rx="174" ry="48" fill="#C76345"/>
+  <ellipse cx="300" cy="210" rx="158" ry="38" fill="#6D2816"/>
+  <!-- Light airy thin aval heap -->
+  <path d="M148 206 C170 138 232 114 300 114 C368 114 430 138 452 206 C395 240 205 240 148 206 Z" fill="#FFFDF8"/>
+  <!-- Delicate curled paper-thin flakes -->
+  <g stroke="#E3D4BC" stroke-width="1" fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="212" cy="182" rx="15" ry="6" transform="rotate(-32 212 182)"/>
+    <ellipse cx="248" cy="162" rx="16" ry="5.5" transform="rotate(24 248 162)"/>
+    <ellipse cx="294" cy="148" rx="17" ry="6" transform="rotate(-14 294 148)"/>
+    <ellipse cx="342" cy="158" rx="15" ry="5.5" transform="rotate(30 342 158)"/>
+    <ellipse cx="386" cy="184" rx="16" ry="6" transform="rotate(-22 386 184)"/>
+    <ellipse cx="192" cy="204" rx="14" ry="5" transform="rotate(18 192 204)"/>
+    <ellipse cx="236" cy="198" rx="16" ry="6" transform="rotate(-10 236 198)"/>
+    <ellipse cx="282" cy="184" rx="17" ry="6" transform="rotate(20 282 184)"/>
+    <ellipse cx="332" cy="186" rx="16" ry="5.5" transform="rotate(-28 332 186)"/>
+    <ellipse cx="378" cy="206" rx="15" ry="5.5" transform="rotate(14 378 206)"/>
+    <ellipse cx="268" cy="214" rx="16" ry="5.5" transform="rotate(-6 268 214)"/>
+    <ellipse cx="318" cy="214" rx="16" ry="5.5" transform="rotate(12 318 214)"/>
+    <ellipse cx="300" cy="128" rx="14" ry="5" transform="rotate(8 300 128)"/>
+  </g>
+  <!-- Roasted peanuts garnish -->
+  <ellipse cx="422" cy="342" rx="14" ry="9" transform="rotate(-22 422 342)" fill="#D2955A"/>
+  <ellipse cx="448" cy="350" rx="13" ry="8.5" transform="rotate(18 448 350)" fill="#C4864D"/>
+  <ellipse cx="295" cy="172" rx="10" ry="6.5" transform="rotate(15 295 172)" fill="#D59A60"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Thick white aval rice flakes in a traditional woven cane basket with curry leaves">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF3E4"/>
+      <stop offset="100%" stop-color="#EAD8BA"/>
+    </linearGradient>
+    <linearGradient id="basket1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A67438"/>
+      <stop offset="50%" stop-color="#CFA05C"/>
+      <stop offset="100%" stop-color="#8F5F29"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg1)"/>
+  <circle cx="300" cy="220" r="175" fill="#FFFDF8" opacity="0.55"/>
+  <!-- Woven tray shadow -->
+  <ellipse cx="300" cy="320" rx="195" ry="42" fill="#2A1B10" opacity="0.16"/>
+  <!-- Woven cane basket -->
+  <path d="M115 215 C122 308 190 335 300 335 C410 335 478 308 485 215 Z" fill="url(#basket1)"/>
+  <ellipse cx="300" cy="215" rx="186" ry="52" fill="#DCAC68" stroke="#8C5B24" stroke-width="5"/>
+  <ellipse cx="300" cy="215" rx="170" ry="42" fill="#8B5A24"/>
+  <!-- Plump thick aval mound -->
+  <path d="M138 212 C152 132 225 104 300 104 C375 104 448 132 462 212 C415 248 185 248 138 212 Z" fill="#F9F2E4"/>
+  <!-- Thick individual flakes -->
+  <g stroke="#D9C3A3" stroke-width="1.3">
+    <ellipse cx="215" cy="186" rx="20" ry="10" transform="rotate(-18 215 186)" fill="#FFFDF9"/>
+    <ellipse cx="265" cy="158" rx="21" ry="10" transform="rotate(12 265 158)" fill="#FFFDF9"/>
+    <ellipse cx="322" cy="154" rx="22" ry="10.5" transform="rotate(-10 322 154)" fill="#FBF5EA"/>
+    <ellipse cx="378" cy="178" rx="20" ry="10" transform="rotate(20 378 178)" fill="#FFFDF9"/>
+    <ellipse cx="182" cy="208" rx="19" ry="9.5" transform="rotate(14 182 208)" fill="#F8EFE0"/>
+    <ellipse cx="242" cy="198" rx="22" ry="10.5" transform="rotate(-12 242 198)" fill="#FFFDF9"/>
+    <ellipse cx="300" cy="188" rx="23" ry="11" transform="rotate(8 300 188)" fill="#FFFDF9"/>
+    <ellipse cx="356" cy="202" rx="21" ry="10" transform="rotate(-16 356 202)" fill="#F9F0E1"/>
+    <ellipse cx="412" cy="204" rx="18" ry="9" transform="rotate(16 412 204)" fill="#FFFDF9"/>
+    <ellipse cx="298" cy="132" rx="19" ry="9" transform="rotate(-6 298 132)" fill="#FFFDF9"/>
+    <ellipse cx="246" cy="142" rx="17" ry="8.5" transform="rotate(22 246 142)" fill="#F8EFE0"/>
+    <ellipse cx="348" cy="140" rx="18" ry="8.5" transform="rotate(-22 348 140)" fill="#FFFDF9"/>
+    <ellipse cx="268" cy="222" rx="20" ry="9.5" transform="rotate(6 268 222)" fill="#FFFDF9"/>
+    <ellipse cx="326" cy="222" rx="20" ry="9.5" transform="rotate(-8 326 222)" fill="#F9F1E2"/>
+  </g>
+  <!-- Curry leaves accent -->
+  <g transform="translate(385 152) rotate(16)">
+    <path d="M-24 6 Q0 0 28 -8" fill="none" stroke="#366E2E" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="-3" rx="10" ry="5" transform="rotate(-28 -8 -3)" fill="#4D8E3E"/>
+    <ellipse cx="10" cy="-8" rx="10" ry="5" transform="rotate(-20 10 -8)" fill="#3D7D33"/>
+    <ellipse cx="4" cy="7" rx="9" ry="4.5" transform="rotate(24 4 7)" fill="#4D8E3E"/>
+  </g>
+  <!-- Mustard seeds in foreground -->
+  <circle cx="176" cy="348" r="4" fill="#2B1D17"/>
+  <circle cx="192" cy="356" r="3.5" fill="#2B1D17"/>
+  <circle cx="206" cy="344" r="3.5" fill="#2B1D17"/>
+</svg>

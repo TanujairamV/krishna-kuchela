@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Rustic hand-pounded aval flakes in a brass-rimmed bowl on a banana leaf with rice stalks">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9F0E1"/>
+      <stop offset="100%" stop-color="#E6D2B2"/>
+    </linearGradient>
+    <linearGradient id="brass5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9A6414"/>
+      <stop offset="50%" stop-color="#ECC56C"/>
+      <stop offset="100%" stop-color="#87540F"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg5)"/>
+  <!-- Banana leaf mat -->
+  <ellipse cx="300" cy="285" rx="240" ry="105" fill="#3A7538"/>
+  <path d="M70 285 Q300 278 530 285" stroke="#6BAE62" stroke-width="3.5" fill="none" opacity="0.65"/>
+  <ellipse cx="300" cy="316" rx="176" ry="38" fill="#1D120A" opacity="0.22"/>
+  <!-- Brass bowl -->
+  <path d="M132 208 C140 298 202 326 300 326 C398 326 460 298 468 208 Z" fill="url(#brass5)"/>
+  <ellipse cx="300" cy="208" rx="168" ry="46" fill="#F2CF7D"/>
+  <ellipse cx="300" cy="208" rx="152" ry="36" fill="#7D501A"/>
+  <!-- Unbleached rustic hand-pounded flakes -->
+  <path d="M154 204 C172 130 232 106 300 106 C368 106 428 130 446 204 C396 238 204 238 154 204 Z" fill="#EFE2CB"/>
+  <g stroke="#C6B08E" stroke-width="1.2">
+    <ellipse cx="216" cy="180" rx="20" ry="9" transform="rotate(-24 216 180)" fill="#F7EEDC"/>
+    <ellipse cx="268" cy="154" rx="18" ry="8.5" transform="rotate(16 268 154)" fill="#EBDBC0"/>
+    <ellipse cx="322" cy="150" rx="21" ry="9" transform="rotate(-12 322 150)" fill="#FAF3E5"/>
+    <ellipse cx="372" cy="176" rx="18" ry="8.5" transform="rotate(24 372 176)" fill="#E7D4B6"/>
+    <ellipse cx="188" cy="202" rx="18" ry="8" transform="rotate(12 188 202)" fill="#F5EBDA"/>
+    <ellipse cx="244" cy="194" rx="20" ry="9" transform="rotate(-14 244 194)" fill="#FAF3E5"/>
+    <ellipse cx="300" cy="184" rx="21" ry="9.5" transform="rotate(10 300 184)" fill="#EDE0C9"/>
+    <ellipse cx="352" cy="198" rx="19" ry="8.5" transform="rotate(-20 352 198)" fill="#F7EEDC"/>
+    <ellipse cx="404" cy="200" rx="17" ry="8" transform="rotate(14 404 200)" fill="#EBDBC0"/>
+    <ellipse cx="296" cy="128" rx="17" ry="8" transform="rotate(-6 296 128)" fill="#FAF3E5"/>
+    <ellipse cx="270" cy="216" rx="19" ry="8.5" transform="rotate(6 270 216)" fill="#F5EBDA"/>
+    <ellipse cx="326" cy="216" rx="19" ry="8.5" transform="rotate(-8 326 216)" fill="#E9D7BA"/>
+  </g>
+  <!-- Golden paddy stalk accent -->
+  <g transform="translate(120 352) rotate(-18)" stroke="#C6953B" stroke-width="2" fill="#DCAC52">
+    <path d="M0 0 Q45 -10 92 -12" fill="none"/>
+    <ellipse cx="32" cy="-10" rx="7" ry="3.5" transform="rotate(-25 32 -10)"/>
+    <ellipse cx="50" cy="-14" rx="7" ry="3.5" transform="rotate(-20 50 -14)"/>
+    <ellipse cx="68" cy="-15" rx="7" ry="3.5" transform="rotate(-15 68 -15)"/>
+    <ellipse cx="42" cy="-2" rx="7" ry="3.5" transform="rotate(20 42 -2)"/>
+    <ellipse cx="60" cy="-4" rx="7" ry="3.5" transform="rotate(18 60 -4)"/>
+  </g>
+</svg>

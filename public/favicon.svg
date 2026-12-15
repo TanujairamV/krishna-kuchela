@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Krishna Kuchela emblem">
+  <rect width="64" height="64" rx="14" fill="#8C2D19"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#E5B75D" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M32 11 L47 32 L32 53 L17 32 Z" fill="none" stroke="#FAF5EC" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M13 32 L32 17 L51 32 L32 47 Z" fill="none" stroke="#E5B75D" stroke-width="1.5" stroke-linejoin="round" opacity="0.85"/>
+  <ellipse cx="32" cy="32" rx="6.5" ry="11" transform="rotate(-18 32 32)" fill="#FAF5EC"/>
+  <path d="M29 24 Q32 32 35 40" fill="none" stroke="#C58B2A" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="32" cy="9" r="1.8" fill="#E5B75D"/>
+  <circle cx="32" cy="55" r="1.8" fill="#E5B75D"/>
+  <circle cx="9" cy="32" r="1.8" fill="#E5B75D"/>
+  <circle cx="55" cy="32" r="1.8" fill="#E5B75D"/>
+</svg>

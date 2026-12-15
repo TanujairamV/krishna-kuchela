@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krishna Kuchela — Fresh South Indian Aval (Flattened Rice Flakes)</title>
+    <meta
+      name="description"
+      content="Small-batch South Indian aval (flattened rice flakes / poha) from Krishna Kuchela. Shop thick, thin, red rice, brown rice, hand-pounded, and millet aval with easy WhatsApp ordering."
+    />
+    <meta name="theme-color" content="#8C2D19" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Krishna Kuchela" />
+    <meta
+      property="og:title"
+      content="Krishna Kuchela — Fresh South Indian Aval (Flattened Rice Flakes)"
+    />
+    <meta
+      property="og:description"
+      content="Honest, small-batch aval varieties — thick, thin, red rice, brown rice, hand-pounded, and millet flakes. Order directly on WhatsApp."
+    />
+    <meta property="og:image" content="/images/hero-aval.svg" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Krishna Kuchela — Fresh South Indian Aval (Flattened Rice Flakes)"
+    />
+    <meta
+      name="twitter:description"
+      content="Small-batch South Indian aval varieties crafted with care. Order directly on WhatsApp."
+    />
+    <meta name="twitter:image" content="/images/hero-aval.svg" />
+
+    <!-- Google Fonts: Lora (warm serif), Plus Jakarta Sans (clean sans), Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (LocalBusiness + Products) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "@id": "#business",
+            "name": "Krishna Kuchela",
+            "description": "A family-run South Indian small business offering freshly flattened aval (poha) varieties including thick, thin, red rice, brown rice, hand-pounded, and millet flakes.",
+            "image": "/images/hero-aval.svg",
+            "priceRange": "₹45 - ₹200",
+            "areaServed": "Chennai and Tamil Nadu",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday"
+                ],
+                "opens": "09:00",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "@type": "Product",
+            "name": "Thick Aval (தடிமனான அவல்)",
+            "image": "/images/thick-aval.svg",
+            "description": "Sturdy, full-bodied white rice flakes that hold their shape after a quick rinse.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 45,
+              "highPrice": 160,
+              "offerCount": 3,
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Thin Aval (மெல்லிய அவல்)",
+            "image": "/images/thin-aval.svg",
+            "description": "Light, papery flakes that soften in moments or dry-roast to a delicate crunch.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 45,
+              "highPrice": 160,
+              "offerCount": 3,
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Red Rice Aval (சிகப்பு அரிசி அவல்)",
+            "image": "/images/red-aval.svg",
+            "description": "Earthy, nutty flakes flattened from unpolished traditional red rice with the bran intact.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 55,
+              "highPrice": 200,
+              "offerCount": 3,
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Brown Rice Aval (பழுப்பு அரிசி அவல்)",
+            "image": "/images/brown-rice-aval.svg",
+            "description": "Wholesome whole-grain brown rice flakes with a gentle toasted aroma and satisfying chew.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 55,
+              "highPrice": 190,
+              "offerCount": 3,
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Hand-Pounded Aval (கைக்குத்தல் அவல்)",
+            "image": "/images/hand-pounded-aval.svg",
+            "description": "Minimally processed, rustic rice flakes crafted in small batches to keep natural grain aroma and texture.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 65,
+              "highPrice": 125,
+              "offerCount": 2,
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Millet Aval (சிறுதானிய அவல்)",
+            "image": "/images/millet-aval.svg",
+            "description": "Nutritious flakes flattened from traditional Tamil millets (foxtail and little millet blend) with a mild, nutty taste.",
+            "brand": { "@type": "Brand", "name": "Krishna Kuchela" },
+            "offers": {
+              "@type": "AggregateOffer",
+              "priceCurrency": "INR",
+              "lowPrice": 75,
+              "highPrice": 140,
+              "offerCount": 2,
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Temple border accent strip -->
+    <div class="temple-border" aria-hidden="true"></div>
+
+    <!-- 1. Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Krishna Kuchela home">
+          <svg
+            class="brand-mark"
+            width="36"
+            height="36"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="14" fill="#8C2D19" />
+            <path
+              d="M32 12 L47 32 L32 52 L17 32 Z"
+              fill="none"
+              stroke="#FAF5EC"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="6"
+              ry="10.5"
+              transform="rotate(-18 32 32)"
+              fill="#E5B75D"
+            />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Krishna Kuchela</span>
+            <span class="brand-sub">Traditional Aval House</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="#contact"
+            class="btn btn-whatsapp btn-sm header-cta"
+            data-whatsapp-greeting
+          >
+            <span class="wa-icon" aria-hidden="true"></span>
+            <span>Order on WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <nav class="container mobile-nav" aria-label="Mobile navigation">
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+          <a
+            href="#contact"
+            class="btn btn-whatsapp btn-full"
+            data-whatsapp-greeting
+          >
+            <span class="wa-icon" aria-hidden="true"></span>
+            <span>Order on WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 2. Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">Small-Batch South Indian Aval</p>
+            <h1>Honest Rice Flakes, Flattened the Traditional Way</h1>
+            <p class="hero-tagline">
+              From airy thin aval for crispy evening mixtures to wholesome red
+              rice, hand-pounded, and millet flakes — freshly packed by our
+              family for everyday South Indian kitchens.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="#contact"
+                class="btn btn-whatsapp btn-lg"
+                data-whatsapp-greeting
+              >
+                <span class="wa-icon" aria-hidden="true"></span>
+                <span>Order on WhatsApp</span>
+              </a>
+              <a href="#products" class="btn btn-outline btn-lg">
+                Explore 6 Varieties
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-frame">
+              <img
+                src="/images/hero-aval.svg"
+                alt="A brass uruli bowl filled with fresh white aval flakes on a banana leaf beside bowls of grated coconut, palm jaggery, and roasted peanuts"
+                width="1200"
+                height="800"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Highlights Strip -->
+      <section class="highlights" aria-label="Why choose Krishna Kuchela">
+        <div class="container">
+          <ul class="highlights-grid">
+            <li class="highlight-item">
+              <span class="highlight-badge" aria-hidden="true">01</span>
+              <div>
+                <h2>Fresh Small Batches</h2>
+                <p>Flattened and packed weekly so every bag opens crisp and aromatic.</p>
+              </div>
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-badge" aria-hidden="true">02</span>
+              <div>
+                <h2>Pure Grain Only</h2>
+                <p>No artificial whitening, oil polish, or chemical preservatives.</p>
+              </div>
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-badge" aria-hidden="true">03</span>
+              <div>
+                <h2>6 Traditional Varieties</h2>
+                <p>White, red rice, brown rice, hand-pounded, and millet flakes.</p>
+              </div>
+            </li>
+            <li class="highlight-item">
+              <span class="highlight-badge" aria-hidden="true">04</span>
+              <div>
+                <h2>Simple WhatsApp Orders</h2>
+                <p>Pick your pack size, send one message, and we handle the rest.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Kolam Divider -->
+      <div class="kolam-divider" aria-hidden="true">
+        <svg viewBox="0 0 280 28" width="280" height="28">
+          <line x1="0" y1="14" x2="104" y2="14" stroke="#C59341" stroke-width="1.2" />
+          <circle cx="116" cy="14" r="2.2" fill="#8C2D19" />
+          <path d="M140 4 L152 14 L140 24 L128 14 Z" fill="none" stroke="#8C2D19" stroke-width="1.5" />
+          <circle cx="140" cy="14" r="2.8" fill="#C59341" />
+          <circle cx="164" cy="14" r="2.2" fill="#8C2D19" />
+          <line x1="176" y1="14" x2="280" y2="14" stroke="#C59341" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <!-- 4. Products -->
+      <section class="section products-section" id="products">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Our Pantry Selection</p>
+            <h2>Fresh Aval Varieties</h2>
+            <p class="section-lead">
+              Select a pack size on any variety to see the price, then tap
+              <strong>Order</strong> to send your choice straight to our
+              WhatsApp.
+            </p>
+          </div>
+
+          <div class="products-grid" id="products-grid" aria-live="polite">
+            <noscript>
+              <p class="empty-state">
+                Please enable JavaScript to view our aval varieties and pack
+                prices.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolam Divider -->
+      <div class="kolam-divider" aria-hidden="true">
+        <svg viewBox="0 0 280 28" width="280" height="28">
+          <line x1="0" y1="14" x2="104" y2="14" stroke="#C59341" stroke-width="1.2" />
+          <circle cx="116" cy="14" r="2.2" fill="#8C2D19" />
+          <path d="M140 4 L152 14 L140 24 L128 14 Z" fill="none" stroke="#8C2D19" stroke-width="1.5" />
+          <circle cx="140" cy="14" r="2.8" fill="#C59341" />
+          <circle cx="164" cy="14" r="2.2" fill="#8C2D19" />
+          <line x1="176" y1="14" x2="280" y2="14" stroke="#C59341" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <!-- 5. How to Order -->
+      <section class="section how-to-order" id="how-to-order">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Easy Ordering</p>
+            <h2>How to Order in 3 Simple Steps</h2>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-number">1</span>
+              <h3>Choose Your Aval &amp; Size</h3>
+              <p>
+                Browse our six varieties above and tap the pack size (250 g,
+                500 g, or 1 kg) that fits your kitchen.
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">2</span>
+              <h3>Send the Pre-Filled Message</h3>
+              <p>
+                Tap <strong>Order</strong> to open WhatsApp with the product
+                name, Tamil variety, pack size, and price ready to send.
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">3</span>
+              <h3>Confirm, Pay &amp; Receive</h3>
+              <p>
+                We reply during business hours to confirm stock, share our UPI
+                or payment link, and arrange delivery.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. About -->
+      <section class="section about-section" id="about">
+        <div class="container about-layout">
+          <div class="about-card">
+            <p class="eyebrow">Our Story</p>
+            <h2>A New Family Kitchen Rooted in an Old Story</h2>
+            <div class="about-copy">
+              <p>
+                Krishna Kuchela is a newly started, family-run small business in
+                South India built around one humble, timeless ingredient:
+                freshly flattened aval. Our name recalls the story of Krishna and
+                his childhood friend Kuchela, where a simple pouch of aval
+                carried warmth, care, and devotion.
+              </p>
+              <p>
+                We work directly with local rice and millet suppliers to bring
+                you clean, unbleached flakes in small batches. Whether you need
+                thick flakes that hold up in a morning tempering or delicate
+                thin aval for an evening snack, we pack every pouch the way we
+                serve our own family.
+              </p>
+              <p>
+                Because we are just starting out, we keep things personal — you
+                order directly with us on WhatsApp, and we make sure every bag
+                reaches your home fresh and ready for the pan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ -->
+      <section class="section faq-section" id="faq">
+        <div class="container faq-container">
+          <div class="section-header">
+            <p class="eyebrow">Common Questions</p>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-1"
+                  id="faq-btn-1"
+                >
+                  <span>What is aval (poha) and how is it made?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-1"
+                role="region"
+                aria-labelledby="faq-btn-1"
+                hidden
+              >
+                <p>
+                  Aval (known as poha in North India and beaten rice in English)
+                  is made by soaking whole paddy or rice grains, gently roasting
+                  them, and pressing them flat between rollers. Because the grain
+                  is lightly cooked during roasting, aval softens quickly with
+                  just a rinse or warm water and can be cooked in minutes.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                  id="faq-btn-2"
+                >
+                  <span>Which type of aval should I pick for my recipe?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-2"
+                role="region"
+                aria-labelledby="faq-btn-2"
+                hidden
+              >
+                <p>
+                  Choose <strong>Thick Aval</strong> for upma, tamarind aval, or
+                  lemon poha where you want separate, fluffy grains. Pick
+                  <strong>Thin Aval</strong> for dry-roasted aval mixture, curd
+                  aval, or quick sweet snacks. For extra fibre and a nuttier
+                  taste, try <strong>Red Rice</strong>,
+                  <strong>Brown Rice</strong>, <strong>Hand-Pounded</strong>, or
+                  <strong>Millet Aval</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                  id="faq-btn-3"
+                >
+                  <span>How do I place an order?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-3"
+                role="region"
+                aria-labelledby="faq-btn-3"
+                hidden
+              >
+                <p>
+                  Select your preferred pack size on any product card and tap
+                  <strong>Order</strong>. It opens WhatsApp with your chosen
+                  variety, pack weight, and price pre-filled. If you want to
+                  order multiple varieties together, just add them in the same
+                  chat once WhatsApp opens.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                  id="faq-btn-4"
+                >
+                  <span>How should I store aval after opening the pack?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-4"
+                role="region"
+                aria-labelledby="faq-btn-4"
+                hidden
+              >
+                <p>
+                  Transfer the flakes into a clean, dry, airtight steel or glass
+                  container and keep it in a cool, dry cupboard away from
+                  moisture and stove steam. Always use a dry spoon when scooping.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-5"
+                  id="faq-btn-5"
+                >
+                  <span>What is the shelf life of your aval?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-5"
+                role="region"
+                aria-labelledby="faq-btn-5"
+                hidden
+              >
+                <p>
+                  White thick and thin aval keep well for about 4 to 5 months in
+                  an airtight container. Unpolished whole-grain varieties like
+                  red rice, brown rice, hand-pounded, and millet aval retain the
+                  natural bran, so they are best enjoyed within 2 to 3 months
+                  for peak aroma.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-6"
+                  id="faq-btn-6"
+                >
+                  <span>Where do you deliver and how long does it take?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-6"
+                role="region"
+                aria-labelledby="faq-btn-6"
+                hidden
+              >
+                <p>
+                  We offer local delivery across selected Chennai neighbourhoods
+                  within 1 to 2 business days, and parcel shipping across Tamil
+                  Nadu (usually 2 to 4 business days). Exact delivery charges and
+                  timing are confirmed on WhatsApp before you pay.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-7"
+                  id="faq-btn-7"
+                >
+                  <span>What payment methods do you accept?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-7"
+                role="region"
+                aria-labelledby="faq-btn-7"
+                hidden
+              >
+                <p>
+                  We accept UPI payments (GPay, PhonePe, Paytm, BHIM) and bank
+                  transfers once your order is confirmed on WhatsApp. Cash on
+                  delivery may be available for select local Chennai pin codes.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-8"
+                  id="faq-btn-8"
+                >
+                  <span>Can you share a quick 5-minute aval recipe?</span>
+                  <span class="faq-icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="faq-panel"
+                id="faq-panel-8"
+                role="region"
+                aria-labelledby="faq-btn-8"
+                hidden
+              >
+                <p>
+                  For quick <strong>Sweet Coconut Aval (Inippu Aval)</strong>:
+                  rinse 1 cup of Red Rice or Thick Aval briefly in water and
+                  drain well for 5 minutes until soft. Mix in 3 tablespoons of
+                  freshly grated coconut, 3 tablespoons of powdered palm jaggery,
+                  a pinch of crushed cardamom, and a spoonful of warm ghee with
+                  cashews. Ready in five minutes!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Contact -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-info">
+              <p class="eyebrow">Get in Touch</p>
+              <h2>Order Directly on WhatsApp</h2>
+              <p class="contact-lead">
+                Have a question about which variety suits your recipe, or want
+                to place a mixed family order? Message us directly and we will
+                be glad to help.
+              </p>
+
+              <dl class="contact-details">
+                <div>
+                  <dt>Delivery Area</dt>
+                  <dd>
+                    Local delivery in Chennai (Adyar, Mylapore, T. Nagar,
+                    Velachery, Tambaram &amp; nearby areas) and courier dispatch
+                    across Tamil Nadu.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Order &amp; Support Hours</dt>
+                  <dd>
+                    Monday to Saturday, 9:00 AM – 7:00 PM IST. Messages sent
+                    after hours or on Sundays are answered the next working
+                    morning.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="contact-cta-box">
+              <p class="cta-box-title">Ready to order fresh aval?</p>
+              <p class="cta-box-note">
+                Tap below to start a WhatsApp chat with our family team.
+              </p>
+              <a
+                href="#products"
+                class="btn btn-whatsapp btn-lg btn-full"
+                data-whatsapp-greeting
+              >
+                <span class="wa-icon" aria-hidden="true"></span>
+                <span>Message on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Temple border accent strip above footer -->
+    <div class="temple-border temple-border-bottom" aria-hidden="true"></div>
+
+    <!-- 9. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-title">Krishna Kuchela</p>
+          <p class="footer-copy">
+            &copy; <span id="current-year">2026</span> Krishna Kuchela. All
+            rights reserved.
+          </p>
+          <!-- TODO: Add FSSAI registration number once issued, e.g. <p class="footer-fssai">FSSAI Reg. No.: XXXXXXXXXXXXXX</p> -->
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#products">Products</a>
+          <a href="#how-to-order">How to Order</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#top" class="back-to-top" aria-label="Back to top">
+          <span>Back to top</span>
+          <span aria-hidden="true">&uarr;</span>
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

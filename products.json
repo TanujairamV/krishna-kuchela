@@ -1,0 +1,75 @@
+{
+  "whatsappNumber": "910000000000",
+  "products": [
+    {
+      "id": "thick-aval",
+      "nameEn": "Thick Aval",
+      "nameTa": "தடிமனான அவல்",
+      "description": "Sturdy, full-bodied white rice flakes that hold their shape after a quick rinse. Ideal for breakfast upma, tamarind aval, and temple-style sweet offerings.",
+      "image": "/images/thick-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 45 },
+        { "label": "500 g", "price": 85 },
+        { "label": "1 kg", "price": 160 }
+      ]
+    },
+    {
+      "id": "thin-aval",
+      "nameEn": "Thin Aval",
+      "nameTa": "மெல்லிய அவல்",
+      "description": "Light, papery flakes that soften in moments or dry-roast to a delicate crunch. Perfect for evening aval mixture, curd aval, and quick snacks.",
+      "image": "/images/thin-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 45 },
+        { "label": "500 g", "price": 85 },
+        { "label": "1 kg", "price": 160 }
+      ]
+    },
+    {
+      "id": "red-aval",
+      "nameEn": "Red Rice Aval",
+      "nameTa": "சிகப்பு அரிசி அவல்",
+      "description": "Earthy, nutty flakes flattened from unpolished traditional red rice with the bran intact. Wonderful with warm jaggery and coconut or spiced with mustard and curry leaves.",
+      "image": "/images/red-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 55 },
+        { "label": "500 g", "price": 105 },
+        { "label": "1 kg", "price": 200 }
+      ]
+    },
+    {
+      "id": "brown-rice-aval",
+      "nameEn": "Brown Rice Aval",
+      "nameTa": "பழுப்பு அரிசி அவல்",
+      "description": "Wholesome whole-grain brown rice flakes with a gentle toasted aroma and satisfying chew. Great for everyday vegetable poha and warm milk aval.",
+      "image": "/images/brown-rice-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 55 },
+        { "label": "500 g", "price": 100 },
+        { "label": "1 kg", "price": 190 }
+      ]
+    },
+    {
+      "id": "hand-pounded-aval",
+      "nameEn": "Hand-Pounded Aval",
+      "nameTa": "கைக்குத்தல் அவல்",
+      "description": "Minimally processed, rustic rice flakes crafted in small batches to keep natural grain aroma and texture. Best for traditional sweets and pan-toasted snacks.",
+      "image": "/images/hand-pounded-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 65 },
+        { "label": "500 g", "price": 125 }
+      ]
+    },
+    {
+      "id": "millet-aval",
+      "nameEn": "Millet Aval",
+      "nameTa": "சிறுதானிய அவல்",
+      "description": "Nutritious flakes flattened from traditional Tamil millets (foxtail and little millet blend) with a mild, nutty taste. A hearty swap in upma, payasam, and savoury mixes.",
+      "image": "/images/millet-aval.svg",
+      "sizes": [
+        { "label": "250 g", "price": 75 },
+        { "label": "500 g", "price": 140 }
+      ]
+    }
+  ]
+}
