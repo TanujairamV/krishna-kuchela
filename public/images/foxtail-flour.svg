@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Foxtail Flour illustration">
+  <rect width="600" height="450" fill="#F3E8D6"/>
+  <circle cx="300" cy="225" r="165" fill="#FAF5EC" stroke="#E2D2BA" stroke-width="2"/>
+  <ellipse cx="300" cy="318" rx="135" ry="26" fill="#E2D2BA"/>
+  <path d="M160 225 Q160 325 300 325 Q440 325 440 225 Z" fill="#8C2D19"/>
+  <ellipse cx="300" cy="225" rx="140" ry="34" fill="#A86B10"/>
+  <path d="M180 222 Q300 140 420 222 Z" fill="#F2DDA4"/>
+  <path d="M235 205 Q300 170 365 205" fill="none" stroke="#E5B75D" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M180 250 Q300 285 420 250" fill="none" stroke="#E5B75D" stroke-width="3" opacity="0.7"/>
+  <path d="M140 155 Q170 120 185 162 Q155 178 140 155 Z" fill="#1F6E43" opacity="0.85"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Karupu Kavuni Rice illustration">
+  <rect width="600" height="450" fill="#F3E8D6"/>
+  <circle cx="300" cy="225" r="165" fill="#FAF5EC" stroke="#E2D2BA" stroke-width="2"/>
+  <ellipse cx="300" cy="318" rx="135" ry="26" fill="#E2D2BA"/>
+  <path d="M160 225 Q160 325 300 325 Q440 325 440 225 Z" fill="#8C2D19"/>
+  <ellipse cx="300" cy="225" rx="140" ry="34" fill="#E5B75D"/>
+  <ellipse cx="300" cy="220" rx="124" ry="25" fill="#3B242A"/>
+  <g fill="#24170E">
+    <ellipse cx="240" cy="216" rx="11" ry="4" transform="rotate(-22 240 216)"/>
+    <ellipse cx="270" cy="209" rx="11" ry="4" transform="rotate(15 270 209)"/>
+    <ellipse cx="305" cy="212" rx="11" ry="4" transform="rotate(-10 305 212)"/>
+    <ellipse cx="338" cy="216" rx="11" ry="4" transform="rotate(18 338 216)"/>
+    <ellipse cx="364" cy="222" rx="10" ry="4" transform="rotate(-16 364 222)"/>
+    <ellipse cx="256" cy="228" rx="11" ry="4" transform="rotate(12 256 228)"/>
+    <ellipse cx="292" cy="227" rx="11" ry="4" transform="rotate(-18 292 227)"/>
+    <ellipse cx="326" cy="229" rx="11" ry="4" transform="rotate(8 326 229)"/>
+  </g>
+  <path d="M430 135 Q465 110 475 155 Q445 170 430 135 Z" fill="#1F6E43" opacity="0.85"/>
+</svg>

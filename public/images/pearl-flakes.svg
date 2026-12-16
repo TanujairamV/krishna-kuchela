@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Pearl Flakes illustration">
+  <rect width="600" height="450" fill="#F3E8D6"/>
+  <circle cx="300" cy="225" r="165" fill="#FAF5EC" stroke="#E2D2BA" stroke-width="2"/>
+  <ellipse cx="300" cy="318" rx="135" ry="26" fill="#E2D2BA"/>
+  <path d="M160 225 Q160 325 300 325 Q440 325 440 225 Z" fill="#A86B10"/>
+  <ellipse cx="300" cy="225" rx="140" ry="34" fill="#E5B75D"/>
+  <ellipse cx="300" cy="220" rx="124" ry="25" fill="#B7A98E"/>
+  <g fill="#8F8267">
+    <ellipse cx="235" cy="216" rx="16" ry="7" transform="rotate(-12 235 216)"/>
+    <ellipse cx="278" cy="209" rx="15" ry="7" transform="rotate(14 278 209)"/>
+    <ellipse cx="318" cy="213" rx="16" ry="7" transform="rotate(-6 318 213)"/>
+    <ellipse cx="360" cy="220" rx="15" ry="7" transform="rotate(11 360 220)"/>
+    <ellipse cx="260" cy="227" rx="16" ry="7" transform="rotate(8 260 227)"/>
+    <ellipse cx="304" cy="228" rx="17" ry="7" transform="rotate(-10 304 228)"/>
+    <ellipse cx="344" cy="229" rx="15" ry="7" transform="rotate(5 344 229)"/>
+  </g>
+  <path d="M180 250 Q300 285 420 250" fill="none" stroke="#8C2D19" stroke-width="3" opacity="0.55"/>
+  <path d="M430 135 Q465 110 475 155 Q445 170 430 135 Z" fill="#1F6E43" opacity="0.85"/>
+</svg>

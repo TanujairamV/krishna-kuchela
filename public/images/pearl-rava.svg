@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="Pearl Rava illustration">
+  <rect width="600" height="450" fill="#F3E8D6"/>
+  <circle cx="300" cy="225" r="165" fill="#FAF5EC" stroke="#E2D2BA" stroke-width="2"/>
+  <ellipse cx="300" cy="318" rx="135" ry="26" fill="#E2D2BA"/>
+  <path d="M160 225 Q160 325 300 325 Q440 325 440 225 Z" fill="#A86B10"/>
+  <ellipse cx="300" cy="225" rx="140" ry="34" fill="#E5B75D"/>
+  <path d="M185 220 Q300 150 415 220 Z" fill="#C4B596"/>
+  <g fill="#8F8267">
+    <circle cx="255" cy="204" r="3.2"/><circle cx="278" cy="192" r="3"/><circle cx="302" cy="186" r="3.4"/>
+    <circle cx="326" cy="195" r="3"/><circle cx="348" cy="206" r="3.2"/><circle cx="235" cy="212" r="3"/>
+    <circle cx="290" cy="207" r="3.2"/><circle cx="315" cy="209" r="3"/><circle cx="270" cy="214" r="3.2"/>
+    <circle cx="336" cy="214" r="3"/><circle cx="364" cy="214" r="2.8"/><circle cx="299" cy="198" r="2.8"/>
+  </g>
+  <path d="M180 250 Q300 285 420 250" fill="none" stroke="#8C2D19" stroke-width="3" opacity="0.55"/>
+</svg>

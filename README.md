@@ -1,6 +1,6 @@
-# Krishna Kuchela
+# Krishna Kuchela Kudil (கிருஷ்ணா குசேலா குடில்)
 
-A static demo website for **Krishna Kuchela**, a small family-run business selling South Indian aval (flattened rice flakes / poha) with direct WhatsApp ordering.
+A storefront for **Krishna Kuchela Kudil** (`கிருஷ்ணா குசேலா குடில்`), a family-run South Indian business offering millet flakes (aval), millet rava, traditional rice, and flour with direct WhatsApp ordering.
 
 ## Run Locally
 
@@ -16,16 +16,16 @@ A static demo website for **Krishna Kuchela**, a small family-run business selli
 
 ## Edit Products, Prices & WhatsApp Number
 
-All store data lives in [`products.json`](./products.json):
+All store data lives in [`src/data/products.ts`](./src/data/products.ts):
 
-- **WhatsApp number**: Update `"whatsappNumber"` using digits only with your country code (for example, `91` followed by your 10-digit Indian mobile number).
-- **Products & prices**: Edit `"nameEn"`, `"nameTa"`, `"description"`, `"image"`, and the `"sizes"` array (`"label"` and `"price"` in ₹) inside `"products"`.
+- **WhatsApp number**: Update `whatsappNumber` using digits only with your country code (for example, `91` followed by your 10-digit Indian mobile number).
+- **Products & prices**: Edit `nameEn`, `nameTa`, `description`, `image`, and `sizes` (`label` and `price` in ₹) inside `products`.
 
 ## Replace Images
 
-- Put your real product photos in [`public/images/`](./public/images/) (`.webp` or `.jpg`, ideally under 150 KB each).
-- Update `"image"` paths in [`products.json`](./products.json), and replace the hero/Open Graph image path in [`index.html`](./index.html).
-- See [`IMAGES.md`](./IMAGES.md) for the list of included illustrations.
+- Replace the brand logo and favicon at `/public/logo.png` (`public/logo.png`).
+- Replace the hero story illustration at `/public/story.png` (`public/story.png`).
+- Product illustrations live in `public/images/` and are referenced in [`src/data/products.ts`](./src/data/products.ts). See [`IMAGES.md`](./IMAGES.md) for details.
 
 ## Deploy to Cloudflare Pages
 
@@ -43,10 +43,8 @@ All store data lives in [`products.json`](./products.json):
 
 ## Before Launch Checklist (Replace Sample Content)
 
-- [ ] **Products**: Confirm your actual aval varieties and Tamil names in `products.json`.
-- [ ] **Prices**: Replace sample ₹ prices and pack sizes in `products.json` and the JSON-LD block in `index.html`.
-- [ ] **Photos**: Swap the demo SVG illustrations in `public/images/` for real photos of your packs/flakes.
-- [ ] **WhatsApp number**: Replace the placeholder number in `products.json` with your real business WhatsApp number.
-- [ ] **Delivery area**: Update your actual local delivery neighbourhoods and courier regions in `index.html` (FAQ and Contact sections).
-- [ ] **Business hours**: Update your real order and support hours in `index.html` (Contact section and JSON-LD).
-- [ ] **FSSAI number**: Add your real FSSAI registration number in the footer of `index.html` (look for the `TODO` comment).
+- [ ] **Products & prices**: Confirm varieties, Tamil names, and ₹ prices in `src/data/products.ts` and the JSON-LD block in `index.html`.
+- [ ] **Images**: Confirm `/public/logo.png`, `/public/story.png`, and product images in `public/images/`.
+- [ ] **WhatsApp number**: Replace the placeholder `whatsappNumber` in `src/data/products.ts` with your real business WhatsApp number.
+- [ ] **Delivery area & hours**: Update local delivery areas and support hours in `src/components/Contact.tsx`, `src/components/Faq.tsx`, and `index.html`.
+- [ ] **FSSAI number**: Add your real FSSAI registration number in `src/components/Footer.tsx`.

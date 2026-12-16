@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-label="White Sorghum Flakes illustration">
+  <rect width="600" height="450" fill="#F3E8D6"/>
+  <circle cx="300" cy="225" r="165" fill="#FAF5EC" stroke="#E2D2BA" stroke-width="2"/>
+  <ellipse cx="300" cy="318" rx="135" ry="26" fill="#E2D2BA"/>
+  <path d="M160 225 Q160 325 300 325 Q440 325 440 225 Z" fill="#8C2D19"/>
+  <ellipse cx="300" cy="225" rx="140" ry="34" fill="#E5B75D"/>
+  <ellipse cx="300" cy="220" rx="124" ry="25" fill="#FBF7EE"/>
+  <g fill="#E2D2BA">
+    <ellipse cx="238" cy="217" rx="16" ry="7" transform="rotate(-15 238 217)"/>
+    <ellipse cx="280" cy="209" rx="17" ry="7" transform="rotate(9 280 209)"/>
+    <ellipse cx="324" cy="215" rx="15" ry="7" transform="rotate(-7 324 215)"/>
+    <ellipse cx="362" cy="221" rx="15" ry="7" transform="rotate(14 362 221)"/>
+    <ellipse cx="262" cy="229" rx="16" ry="7" transform="rotate(5 262 229)"/>
+    <ellipse cx="306" cy="227" rx="17" ry="7" transform="rotate(-11 306 227)"/>
+    <ellipse cx="345" cy="231" rx="15" ry="7" transform="rotate(8 345 231)"/>
+  </g>
+  <path d="M180 250 Q300 285 420 250" fill="none" stroke="#E5B75D" stroke-width="3" opacity="0.75"/>
+  <path d="M140 155 Q170 120 185 162 Q155 178 140 155 Z" fill="#1F6E43" opacity="0.85"/>
+</svg>
