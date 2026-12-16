@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
-import styled from 'styled-components';
-import {
-  Product,
-  buildOrderMessage,
-  buildWhatsAppUrl,
-} from '../data/products';
-import { WhatsAppButton, WhatsAppIcon } from './shared';
+import styled, { css, keyframes } from 'styled-components';
+import { useCart } from '../context/CartContext';
+import { Product } from '../data/products';
 
-const Card = styled.article`
+const pulseIn = keyframes`
+  0% { transform: scale(0.92); opacity: 0.6; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+`;
+
+const Card = styled.article<{ $inCart: boolean }>`
   display: flex;
   flex-direction: column;
   background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
+  border: 1.5px solid
+    ${({ theme, $inCart }) =>
+      $inCart ? theme.colors.brassLight : theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.md};
   overflow: hidden;
   box-shadow: ${({ theme }) => theme.shadows.sm};
@@ -32,6 +35,7 @@ const Card = styled.article`
 `;
 
 const Media = styled.div`
+  position: relative;
   background: ${({ theme }) => theme.colors.bgAlt};
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
   overflow: hidden;
@@ -52,6 +56,21 @@ const Media = styled.div`
       transform: none;
     }
   }
+`;
+
+const CartBadgePill = styled.span`
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.terracotta};
+  color: #fffdf8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 3px 10px rgba(36, 23, 14, 0.22);
+  animation: ${pulseIn} 0.22s ease;
 `;
 
 const Body = styled.div`
@@ -76,49 +95,8 @@ const TamilName = styled.span`
 const Description = styled.p`
   font-size: 0.94rem;
   color: ${({ theme }) => theme.colors.inkMuted};
-  margin-bottom: 1.1rem;
-  flex: 1;
-`;
-
-const SizeLabel = styled.span`
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: ${({ theme }) => theme.colors.inkMuted};
-  margin-bottom: 0.45rem;
-`;
-
-const SizeOptions = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
   margin-bottom: 1.15rem;
-`;
-
-const SizeButton = styled.button`
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  border: 1.5px solid ${({ theme }) => theme.colors.border};
-  background: ${({ theme }) => theme.colors.bg};
-  color: ${({ theme }) => theme.colors.ink};
-  font-family: ${({ theme }) => theme.fonts.sans};
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease,
-    color 0.16s ease;
-
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.brass};
-  }
-
-  &[aria-checked='true'] {
-    background-color: ${({ theme }) => theme.colors.terracotta};
-    border-color: ${({ theme }) => theme.colors.terracotta};
-    color: #fffdf8;
-  }
+  flex: 1;
 `;
 
 const Footer = styled.div`
@@ -126,26 +104,95 @@ const Footer = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.9rem;
+  padding-top: 0.95rem;
   border-top: 1px dashed ${({ theme }) => theme.colors.border};
 `;
 
-const PriceWrap = styled.div`
+const PackWrap = styled.div`
   display: flex;
   flex-direction: column;
 `;
 
-const PriceCaption = styled.span`
-  font-size: 0.75rem;
-  color: ${({ theme }) => theme.colors.inkMuted};
-`;
-
-const PriceValue = styled.span`
+const PackSize = styled.span`
   font-family: ${({ theme }) => theme.fonts.serif};
-  font-size: 1.38rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: ${({ theme }) => theme.colors.ink};
-  line-height: 1.15;
+  line-height: 1.2;
+`;
+
+const PackStatus = styled.span<{ $active: boolean }>`
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: ${({ theme, $active }) =>
+    $active ? theme.colors.leaf : theme.colors.inkMuted};
+`;
+
+const QuantityControl = styled.div<{ $active: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 3px;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.bg};
+  border: 1.5px solid
+    ${({ theme, $active }) =>
+      $active ? theme.colors.terracotta : theme.colors.border};
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+`;
+
+const StepButton = styled.button<{ $primary?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease,
+    transform 0.12s ease;
+
+  ${({ theme, $primary }) =>
+    $primary
+      ? css`
+          background: ${theme.colors.terracotta};
+          color: #fffdf8;
+
+          &:hover:not(:disabled) {
+            background: ${theme.colors.terracottaDark};
+          }
+        `
+      : css`
+          background: ${theme.colors.surface};
+          color: ${theme.colors.ink};
+
+          &:hover:not(:disabled) {
+            background: ${theme.colors.terracottaSoft};
+            color: ${theme.colors.terracotta};
+          }
+        `}
+
+  &:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+`;
+
+const QtyReadout = styled.span`
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.ink};
+  font-variant-numeric: tabular-nums;
 `;
 
 interface ProductCardProps {
@@ -153,40 +200,12 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const sizes = product.sizes;
-  const activeSize = sizes[selectedIndex] ?? sizes[0];
-  const showSizeSelector = sizes.length > 1;
-
-  const orderUrl = activeSize
-    ? buildWhatsAppUrl(buildOrderMessage(product, activeSize))
-    : '#contact';
-
-  const externalProps = orderUrl.startsWith('http')
-    ? { target: '_blank', rel: 'noopener noreferrer' }
-    : {};
-
-  function handleSizeKeyDown(
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    idx: number
-  ) {
-    let targetIdx: number | null = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      targetIdx = (idx + 1) % sizes.length;
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      targetIdx = (idx - 1 + sizes.length) % sizes.length;
-    }
-    if (targetIdx !== null) {
-      event.preventDefault();
-      setSelectedIndex(targetIdx);
-      const siblings =
-        event.currentTarget.parentElement?.querySelectorAll('button');
-      siblings?.[targetIdx]?.focus();
-    }
-  }
+  const { getQuantity, incrementItem, decrementItem, lastAddedId } = useCart();
+  const quantity = getQuantity(product.id);
+  const justAdded = lastAddedId === product.id;
 
   return (
-    <Card>
+    <Card $inCart={quantity > 0}>
       <Media>
         <img
           src={product.image}
@@ -196,6 +215,11 @@ export function ProductCard({ product }: ProductCardProps) {
           width={600}
           height={450}
         />
+        {quantity > 0 && (
+          <CartBadgePill key={justAdded ? `${quantity}-pop` : 'static'}>
+            {quantity} in cart
+          </CartBadgePill>
+        )}
       </Media>
 
       <Body>
@@ -205,56 +229,37 @@ export function ProductCard({ product }: ProductCardProps) {
         </Title>
         <Description>{product.description}</Description>
 
-        {showSizeSelector && (
-          <>
-            <SizeLabel id={`size-label-${product.id}`}>Pack Size</SizeLabel>
-            <SizeOptions
-              role="radiogroup"
-              aria-labelledby={`size-label-${product.id}`}
-            >
-              {sizes.map((size, idx) => {
-                const isSelected = idx === selectedIndex;
-                return (
-                  <SizeButton
-                    key={size.label}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    tabIndex={isSelected ? 0 : -1}
-                    onClick={() => setSelectedIndex(idx)}
-                    onKeyDown={(e) => handleSizeKeyDown(e, idx)}
-                  >
-                    {size.label}
-                  </SizeButton>
-                );
-              })}
-            </SizeOptions>
-          </>
-        )}
-
         <Footer>
-          <PriceWrap>
-            <PriceCaption>
-              {activeSize ? `${activeSize.label} pack` : 'Pack price'}
-            </PriceCaption>
-            <PriceValue aria-live="polite">
-              {activeSize ? `₹${activeSize.price}` : '—'}
-            </PriceValue>
-          </PriceWrap>
+          <PackWrap>
+            <PackSize>{product.packSize} pack</PackSize>
+            <PackStatus $active={quantity > 0}>
+              {quantity > 0 ? 'Added to cart' : 'Tap + to add'}
+            </PackStatus>
+          </PackWrap>
 
-          <WhatsAppButton
-            href={orderUrl}
-            $size="md"
-            aria-label={
-              activeSize
-                ? `Order ${product.nameEn} ${activeSize.label} for ₹${activeSize.price} on WhatsApp`
-                : `Order ${product.nameEn} on WhatsApp`
-            }
-            {...externalProps}
+          <QuantityControl
+            $active={quantity > 0}
+            role="group"
+            aria-label={`Quantity controls for ${product.nameEn}`}
           >
-            <WhatsAppIcon />
-            <span>Order</span>
-          </WhatsAppButton>
+            <StepButton
+              type="button"
+              onClick={() => decrementItem(product.id)}
+              disabled={quantity === 0}
+              aria-label={`Remove one ${product.nameEn} from cart`}
+            >
+              &minus;
+            </StepButton>
+            <QtyReadout aria-live="polite">{quantity}</QtyReadout>
+            <StepButton
+              type="button"
+              $primary
+              onClick={() => incrementItem(product.id)}
+              aria-label={`Add one ${product.nameEn} to cart`}
+            >
+              +
+            </StepButton>
+          </QuantityControl>
         </Footer>
       </Body>
     </Card>

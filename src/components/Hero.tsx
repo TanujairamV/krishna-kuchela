@@ -165,7 +165,7 @@ const highlights = [
   {
     number: '04',
     title: 'Simple WhatsApp Orders',
-    body: 'Tap order on any pack, send one message, and we handle the rest.',
+    body: 'Tap + to add packs to your cart, review your list, and send one WhatsApp order.',
   },
 ];
 

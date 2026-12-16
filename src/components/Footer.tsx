@@ -99,7 +99,7 @@ export function Footer() {
         <FooterLinks aria-label="Footer navigation">
           <a href="#products">Products</a>
           <a href="#about">About</a>
-          <a href="#faq">FAQ</a>
+          <a href="#recipes">Recipes</a>
           <a href="#contact">Contact</a>
         </FooterLinks>
 

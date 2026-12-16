@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import styled from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
+import { useCart } from '../context/CartContext';
 import {
   BRAND_NAME,
   BRAND_NAME_TA,
@@ -7,6 +8,12 @@ import {
   buildWhatsAppUrl,
 } from '../data/products';
 import { Container, WhatsAppButton, WhatsAppIcon } from './shared';
+
+const badgePop = keyframes`
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+`;
 
 const SiteHeader = styled.header`
   position: sticky;
@@ -21,16 +28,17 @@ const HeaderInner = styled(Container)`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   min-height: ${({ theme }) => theme.layout.headerHeight};
 `;
 
 const BrandLink = styled.a`
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   text-decoration: none;
   flex-shrink: 0;
+  min-width: 0;
 `;
 
 const BrandLogo = styled.img`
@@ -47,15 +55,19 @@ const BrandText = styled.span`
 
 const BrandName = styled.span`
   font-family: ${({ theme }) => theme.fonts.serif};
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.15;
   color: ${({ theme }) => theme.colors.terracotta};
+
+  @media (min-width: 480px) {
+    font-size: 1.15rem;
+  }
 `;
 
 const BrandSub = styled.span`
   font-family: ${({ theme }) => theme.fonts.tamil};
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.inkMuted};
 `;
@@ -88,13 +100,80 @@ const DesktopNav = styled.nav`
 const HeaderActions = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
+`;
+
+const CartButton = styled.button<{ $hasItems: boolean }>`
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 42px;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid
+    ${({ theme, $hasItems }) =>
+      $hasItems ? theme.colors.terracotta : theme.colors.border};
+  background: ${({ theme, $hasItems }) =>
+    $hasItems ? theme.colors.terracottaSoft : theme.colors.surface};
+  color: ${({ theme, $hasItems }) =>
+    $hasItems ? theme.colors.terracotta : theme.colors.ink};
+  font-family: ${({ theme }) => theme.fonts.sans};
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.terracotta};
+    background: ${({ theme }) => theme.colors.terracottaSoft};
+    color: ${({ theme }) => theme.colors.terracotta};
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+`;
+
+const CartLabel = styled.span`
+  display: none;
+
+  @media (min-width: 540px) {
+    display: inline;
+  }
+`;
+
+const CartCountBadge = styled.span<{ $active: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.38rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  background: ${({ theme, $active }) =>
+    $active ? theme.colors.terracotta : theme.colors.bgAlt};
+  color: ${({ theme, $active }) => ($active ? '#fffdf8' : theme.colors.inkMuted)};
+  ${({ $active }) =>
+    $active &&
+    css`
+      animation: ${badgePop} 0.28s ease;
+    `}
 `;
 
 const HeaderCta = styled(WhatsAppButton)`
   display: none;
 
-  @media (min-width: 900px) {
+  @media (min-width: 980px) {
     display: inline-flex;
   }
 `;
@@ -105,8 +184,8 @@ const MenuToggle = styled.button`
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radii.sm};
@@ -167,13 +246,14 @@ const MobileCta = styled(WhatsAppButton)`
 const navLinks = [
   { href: '#products', label: 'Products' },
   { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#recipes', label: 'Recipes' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const { totalItems, openCart } = useCart();
   const waUrl = buildWhatsAppUrl(WHATSAPP_GREETING);
   const externalProps = waUrl.startsWith('http')
     ? { target: '_blank', rel: 'noopener noreferrer' }
@@ -211,9 +291,38 @@ export function Header() {
         </DesktopNav>
 
         <HeaderActions>
+          <CartButton
+            type="button"
+            $hasItems={totalItems > 0}
+            onClick={openCart}
+            aria-label={`Open cart, ${totalItems} ${
+              totalItems === 1 ? 'item' : 'items'
+            }`}
+          >
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <CartLabel>Cart</CartLabel>
+            <CartCountBadge key={totalItems} $active={totalItems > 0}>
+              {totalItems}
+            </CartCountBadge>
+          </CartButton>
+
           <HeaderCta href={waUrl} $size="sm" {...externalProps}>
             <WhatsAppIcon />
-            <span>Order on WhatsApp</span>
+            <span>WhatsApp</span>
           </HeaderCta>
 
           <MenuToggle

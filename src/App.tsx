@@ -1,12 +1,14 @@
 import styled, { ThemeProvider, createGlobalStyle } from 'styled-components';
 import { About } from './components/About';
+import { CartDrawer } from './components/CartDrawer';
 import { Contact } from './components/Contact';
-import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Products } from './components/Products';
+import { Recipes } from './components/Recipes';
 import { KolamDivider, TempleBorder } from './components/shared';
+import { CartProvider } from './context/CartContext';
 import { theme } from './theme';
 
 const GlobalStyle = createGlobalStyle`
@@ -114,19 +116,22 @@ export function App() {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <SkipLink href="#main-content">Skip to main content</SkipLink>
-      <TempleBorder aria-hidden="true" />
-      <Header />
-      <main id="main-content">
-        <Hero />
-        <KolamDivider />
-        <Products />
-        <About />
-        <Faq />
-        <Contact />
-      </main>
-      <TempleBorder $bottom aria-hidden="true" />
-      <Footer />
+      <CartProvider>
+        <SkipLink href="#main-content">Skip to main content</SkipLink>
+        <TempleBorder aria-hidden="true" />
+        <Header />
+        <main id="main-content">
+          <Hero />
+          <KolamDivider />
+          <Products />
+          <About />
+          <Recipes />
+          <Contact />
+        </main>
+        <TempleBorder $bottom aria-hidden="true" />
+        <Footer />
+        <CartDrawer />
+      </CartProvider>
     </ThemeProvider>
   );
 }

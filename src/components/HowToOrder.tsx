@@ -68,18 +68,19 @@ export function HowToOrder() {
             </StepCard>
             <StepCard>
               <StepNumber>2</StepNumber>
-              <h3>Send the Pre-Filled Message</h3>
+              <h3>Send Your Cart List</h3>
               <p>
-                Tap <strong>Order</strong> to open WhatsApp with the product
-                name, Tamil variety, 250 g pack size, and price ready to send.
+                Use <strong>+</strong> and <strong>&minus;</strong> to add your
+                packs, then tap <strong>Checkout on WhatsApp</strong> with your
+                full item list ready to send.
               </p>
             </StepCard>
             <StepCard>
               <StepNumber>3</StepNumber>
-              <h3>Confirm, Pay &amp; Receive</h3>
+              <h3>Confirm &amp; Receive</h3>
               <p>
-                We reply during business hours to confirm stock, share our UPI
-                or payment link, and arrange delivery.
+                We reply during business hours to confirm stock, share order
+                details, and arrange fresh delivery.
               </p>
             </StepCard>
           </StepsGrid>
