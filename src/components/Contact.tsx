@@ -1,9 +1,10 @@
 import styled from 'styled-components';
 import {
   BRAND_NAME,
-  WHATSAPP_GREETING,
+  BRAND_NAME_TA,
   buildWhatsAppUrl,
 } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   Container,
   Eyebrow,
@@ -94,7 +95,9 @@ const CtaNote = styled.p`
 `;
 
 export function Contact() {
-  const waUrl = buildWhatsAppUrl(WHATSAPP_GREETING);
+  const { lang, t } = useLanguage();
+  const brand = lang === 'ta' ? BRAND_NAME_TA : BRAND_NAME;
+  const waUrl = buildWhatsAppUrl(t('greeting'));
   const externalProps = waUrl.startsWith('http')
     ? { target: '_blank', rel: 'noopener noreferrer' }
     : {};
@@ -105,39 +108,25 @@ export function Contact() {
         <Reveal>
           <ContactCard>
             <ContactInfo>
-              <Eyebrow>Get in Touch</Eyebrow>
-              <h2>Order Directly on WhatsApp</h2>
-              <ContactLead>
-                Have a question about our millet flakes, rava, rice, or flour,
-                or want to place a mixed family order with {BRAND_NAME}? Message
-                us directly and we will be glad to help.
-              </ContactLead>
+              <Eyebrow>{t('getInTouch')}</Eyebrow>
+              <h2>{t('orderDirect')}</h2>
+              <ContactLead>{t('contactLead', { brand })}</ContactLead>
 
               <ContactDetails>
                 <div>
-                  <dt>Delivery Area</dt>
-                  <dd>
-                    Local delivery in Chennai (Adyar, Mylapore, T. Nagar,
-                    Velachery, Tambaram &amp; nearby areas) and courier dispatch
-                    across Tamil Nadu.
-                  </dd>
+                  <dt>{t('deliveryArea')}</dt>
+                  <dd>{t('deliveryDetails')}</dd>
                 </div>
                 <div>
-                  <dt>Order &amp; Support Hours</dt>
-                  <dd>
-                    Monday to Saturday, 9:00 AM – 7:00 PM IST. Messages sent
-                    after hours or on Sundays are answered the next working
-                    morning.
-                  </dd>
+                  <dt>{t('supportHours')}</dt>
+                  <dd>{t('supportDetails')}</dd>
                 </div>
               </ContactDetails>
             </ContactInfo>
 
             <ContactCtaBox>
-              <CtaTitle>Ready to order fresh packs?</CtaTitle>
-              <CtaNote>
-                Tap below to start a WhatsApp chat with our family team.
-              </CtaNote>
+              <CtaTitle>{t('readyToOrder')}</CtaTitle>
+              <CtaNote>{t('contactCtaNote')}</CtaNote>
               <WhatsAppButton
                 href={waUrl}
                 $size="lg"
@@ -145,7 +134,7 @@ export function Contact() {
                 {...externalProps}
               >
                 <WhatsAppIcon />
-                <span>Message on WhatsApp</span>
+                <span>{t('messageOnWhatsApp')}</span>
               </WhatsAppButton>
             </ContactCtaBox>
           </ContactCard>

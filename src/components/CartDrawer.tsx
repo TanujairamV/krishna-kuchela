@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 import { useCart } from '../context/CartContext';
-import { BRAND_NAME } from '../data/products';
+import { BRAND_NAME, BRAND_NAME_TA } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import { WhatsAppButton, WhatsAppIcon } from './shared';
 
 const Backdrop = styled.div<{ $open: boolean }>`
@@ -220,12 +221,6 @@ const ItemMeta = styled.p`
   color: ${({ theme }) => theme.colors.inkMuted};
 `;
 
-const TamilInline = styled.span`
-  font-family: ${({ theme }) => theme.fonts.tamil};
-  color: ${({ theme }) => theme.colors.terracotta};
-  font-weight: 500;
-`;
-
 const RemoveBtn = styled.button`
   display: inline-flex;
   align-items: center;
@@ -371,6 +366,8 @@ export function CartDrawer() {
     closeCart,
     checkoutWhatsAppUrl,
   } = useCart();
+  const { lang, t } = useLanguage();
+  const brand = lang === 'ta' ? BRAND_NAME_TA : BRAND_NAME;
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -414,15 +411,15 @@ export function CartDrawer() {
       >
         <DrawerHeader>
           <TitleGroup>
-            <h2 id="cart-drawer-title">Your Cart</h2>
+            <h2 id="cart-drawer-title">{t('yourCart')}</h2>
             <CountPill aria-live="polite">
-              {totalItems} {totalItems === 1 ? 'pack' : 'packs'}
+              {totalItems} {t(totalItems === 1 ? 'packSingular' : 'packPlural')}
             </CountPill>
           </TitleGroup>
           <CloseButton
             ref={closeBtnRef}
             type="button"
-            aria-label="Close cart"
+            aria-label={t('closeCart')}
             onClick={closeCart}
           >
             &times;
@@ -448,13 +445,10 @@ export function CartDrawer() {
                   <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
               </EmptyIconWrap>
-              <EmptyTitle>Your cart is empty</EmptyTitle>
-              <EmptyText>
-                Tap <strong>+</strong> on any variety in our pantry selection to
-                build your {BRAND_NAME} order list.
-              </EmptyText>
+              <EmptyTitle>{t('emptyCart')}</EmptyTitle>
+              <EmptyText>{t('emptyCartText', { brand })}</EmptyText>
               <BrowseButton href="#products" onClick={closeCart}>
-                Browse Products
+                {t('browseProducts')}
               </BrowseButton>
             </EmptyState>
           ) : (
@@ -463,36 +457,45 @@ export function CartDrawer() {
                 <CartItemRow key={product.id}>
                   <ItemThumb
                     src={product.image}
-                    alt={`${product.nameEn} (${product.nameTa})`}
+                    alt={
+                      lang === 'ta'
+                        ? `${product.name.ta} (${product.name.en})`
+                        : `${product.name.en} (${product.name.ta})`
+                    }
                     width={64}
                     height={52}
                   />
                   <ItemContent>
                     <ItemTop>
                       <ItemNames>
-                        <ItemNameEn>{product.nameEn}</ItemNameEn>
+                        <ItemNameEn>
+                          {product.name[lang]}{' '}
+                          <span lang={lang === 'ta' ? 'en' : 'ta'}>
+                            ({product.name[lang === 'ta' ? 'en' : 'ta']})
+                          </span>
+                        </ItemNameEn>
                         <ItemMeta>
-                          <TamilInline lang="ta">{product.nameTa}</TamilInline>
-                          {' · '}
-                          {product.packSize} pack
+                          {product.packSize[lang]} {t('pack')}
                         </ItemMeta>
                       </ItemNames>
                       <RemoveBtn
                         type="button"
                         onClick={() => removeItem(product.id)}
-                        aria-label={`Remove ${product.nameEn} from cart`}
+                        aria-label={t('removeProduct', { name: product.name[lang] })}
                       >
-                        Remove
+                        {t('remove')}
                       </RemoveBtn>
                     </ItemTop>
 
                     <StepperRow>
-                      <QtyLabel>Quantity</QtyLabel>
+                      <QtyLabel>{t('quantity')}</QtyLabel>
                       <Stepper>
                         <StepBtn
                           type="button"
                           onClick={() => decrementItem(product.id)}
-                          aria-label={`Decrease quantity of ${product.nameEn}`}
+                          aria-label={t('decreaseQuantity', {
+                            name: product.name[lang],
+                          })}
                         >
                           &minus;
                         </StepBtn>
@@ -501,7 +504,9 @@ export function CartDrawer() {
                           type="button"
                           $plus
                           onClick={() => incrementItem(product.id)}
-                          aria-label={`Increase quantity of ${product.nameEn}`}
+                          aria-label={t('increaseQuantity', {
+                            name: product.name[lang],
+                          })}
                         >
                           +
                         </StepBtn>
@@ -517,15 +522,12 @@ export function CartDrawer() {
         {items.length > 0 && (
           <DrawerFooter>
             <SummaryRow>
-              <span>Total Items</span>
+              <span>{t('totalItems')}</span>
               <span>
-                {totalItems} {totalItems === 1 ? 'pack' : 'packs'}
+                {totalItems} {t(totalItems === 1 ? 'packSingular' : 'packPlural')}
               </span>
             </SummaryRow>
-            <FooterHint>
-              Send your selected items directly to {BRAND_NAME} on WhatsApp to
-              confirm stock and delivery details.
-            </FooterHint>
+            <FooterHint>{t('cartFooterHint', { brand })}</FooterHint>
             <WhatsAppButton
               href={checkoutWhatsAppUrl}
               $size="lg"
@@ -533,10 +535,10 @@ export function CartDrawer() {
               {...externalProps}
             >
               <WhatsAppIcon />
-              <span>Checkout on WhatsApp</span>
+              <span>{t('checkoutWhatsApp')}</span>
             </WhatsAppButton>
             <ClearCartBtn type="button" onClick={clearCart}>
-              Clear all items
+              {t('clearAll')}
             </ClearCartBtn>
           </DrawerFooter>
         )}

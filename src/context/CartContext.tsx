@@ -13,6 +13,7 @@ import {
   buildWhatsAppUrl,
   products,
 } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const CART_STORAGE_KEY = 'kkk_cart_v1';
 
@@ -68,6 +69,7 @@ function loadStoredQuantities(): CartQuantities {
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const { lang } = useLanguage();
   const [quantities, setQuantities] = useState<CartQuantities>(() =>
     loadStoredQuantities()
   );
@@ -177,8 +179,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 
   const checkoutWhatsAppUrl = useMemo(
-    () => buildWhatsAppUrl(buildCartWhatsAppMessage(items)),
-    [items]
+    () => buildWhatsAppUrl(buildCartWhatsAppMessage(items, lang)),
+    [items, lang]
   );
 
   const value = useMemo<CartContextValue>(

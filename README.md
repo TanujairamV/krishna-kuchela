@@ -1,6 +1,6 @@
-# Krishna Kuchela Kudil (கிருஷ்ணா குசேலா குடில்)
+# Krishna Kuchela Kudil (கிருஷ்ண குசேலா குடில்)
 
-A storefront for **Krishna Kuchela Kudil** (`கிருஷ்ணா குசேலா குடில்`), a family-run South Indian business offering millet flakes (aval), millet rava, traditional rice, and flour with direct WhatsApp ordering.
+A storefront for **Krishna Kuchela Kudil** (`கிருஷ்ண குசேலா குடில்`), a family-run South Indian business offering millet flakes (aval), millet rava, traditional rice, and flour with direct WhatsApp ordering.
 
 ## Run Locally
 

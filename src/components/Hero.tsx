@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 import {
   BRAND_NAME,
-  WHATSAPP_GREETING,
   buildWhatsAppUrl,
 } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   Container,
   Eyebrow,
@@ -118,6 +118,10 @@ const HighlightItem = styled.li`
   border-radius: ${({ theme }) => theme.radii.md};
   border: 1px solid ${({ theme }) => theme.colors.border};
 
+  > div {
+    min-width: 0;
+  }
+
   h2 {
     font-size: 1.02rem;
     margin-bottom: 0.25rem;
@@ -147,30 +151,15 @@ const HighlightBadge = styled.span`
 `;
 
 const highlights = [
-  {
-    number: '01',
-    title: 'Fresh Small Batches',
-    body: 'Prepared and packed weekly so every 250 g pouch opens fresh and aromatic.',
-  },
-  {
-    number: '02',
-    title: 'Pure Grain Only',
-    body: 'No artificial whitening, oil polish, or chemical preservatives.',
-  },
-  {
-    number: '03',
-    title: '10 Traditional Varieties',
-    body: 'Millet flakes, rava, heirloom rice, and foxtail flour for daily cooking.',
-  },
-  {
-    number: '04',
-    title: 'Simple WhatsApp Orders',
-    body: 'Tap + to add packs to your cart, review your list, and send one WhatsApp order.',
-  },
-];
+  { number: '01', title: 'highlightFreshTitle', body: 'highlightFreshBody' },
+  { number: '02', title: 'highlightPureTitle', body: 'highlightPureBody' },
+  { number: '03', title: 'highlightVarietiesTitle', body: 'highlightVarietiesBody' },
+  { number: '04', title: 'highlightOrdersTitle', body: 'highlightOrdersBody' },
+] as const;
 
 export function Hero() {
-  const waUrl = buildWhatsAppUrl(WHATSAPP_GREETING);
+  const { t } = useLanguage();
+  const waUrl = buildWhatsAppUrl(t('greeting'));
   const externalProps = waUrl.startsWith('http')
     ? { target: '_blank', rel: 'noopener noreferrer' }
     : {};
@@ -180,27 +169,19 @@ export function Hero() {
       <HeroSection>
         <HeroGrid>
           <HeroContent>
-            <Eyebrow>Our Story</Eyebrow>
-            <h1>A Humble Bundle of Aval, Blessed by Devotion</h1>
+            <Eyebrow>{t('ourStory')}</Eyebrow>
+            <h1>{t('heroTitle')}</h1>
             <StoryText>
-              Years after their childhood days together, Kuchela, a poor
-              village scholar, journeyed to the golden city of Dwaraka to visit
-              his dear friend, Lord Krishna. Having no grand riches to bring, he
-              carried only a humble cloth bundle of aval. Krishna welcomed
-              Kuchela with warm affection, happily untied the modest bundle, and
-              ate the aval with pure delight. When Kuchela returned home, he
-              found his simple cottage blessed with lasting abundance and
-              prosperity. At {BRAND_NAME}, this timeless story inspires every
-              wholesome pack we share with you.
+              {t('heroStory', { brand: BRAND_NAME })}
             </StoryText>
-            <StoryLine>Aval offered with love</StoryLine>
+            <StoryLine>{t('avalWithLove')}</StoryLine>
             <HeroActions>
               <WhatsAppButton href={waUrl} $size="lg" {...externalProps}>
                 <WhatsAppIcon />
-                <span>Order on WhatsApp</span>
+                <span>{t('orderOnWhatsApp')}</span>
               </WhatsAppButton>
               <OutlineButton href="#products" $size="lg">
-                View products
+                {t('viewProducts')}
               </OutlineButton>
             </HeroActions>
           </HeroContent>
@@ -209,7 +190,7 @@ export function Hero() {
             <StoryInnerFrame>
               <img
                 src="/story.png"
-                alt="Traditional illustration of Kuchela offering a humble bundle of aval to Lord Krishna in Dwaraka"
+                alt={t('storyImageAlt')}
                 decoding="async"
               />
             </StoryInnerFrame>
@@ -217,15 +198,15 @@ export function Hero() {
         </HeroGrid>
       </HeroSection>
 
-      <HighlightsSection aria-label={`Why choose ${BRAND_NAME}`}>
+      <HighlightsSection aria-label={t('whyChoose', { brand: BRAND_NAME })}>
         <Container>
           <HighlightsGrid>
             {highlights.map((item) => (
               <HighlightItem key={item.number}>
                 <HighlightBadge aria-hidden="true">{item.number}</HighlightBadge>
                 <div>
-                  <h2>{item.title}</h2>
-                  <p>{item.body}</p>
+                  <h2>{t(item.title)}</h2>
+                  <p>{t(item.body)}</p>
                 </div>
               </HighlightItem>
             ))}

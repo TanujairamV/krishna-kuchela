@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import { useCart } from '../context/CartContext';
 import { products } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ProductCard } from './ProductCard';
 import {
   Container,
@@ -71,19 +72,25 @@ const ReviewCartBtn = styled.button`
 
 export function Products() {
   const { totalItems, openCart } = useCart();
+  const { lang, t } = useLanguage();
 
   return (
     <Section id="products">
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>Our Pantry Selection</Eyebrow>
-            <h2>Fresh Millet Flakes, Rava, Rice &amp; Flour</h2>
+            <Eyebrow>{t('pantrySelection')}</Eyebrow>
+            <h2>{t('productsTitle')}</h2>
             <SectionLead>
-              All 10 traditional varieties come in fresh{' '}
-              <strong>250 g</strong> packs. Use <strong>+</strong> and{' '}
-              <strong>&minus;</strong> to build your cart, then send your
-              complete order on WhatsApp.
+              {lang === 'ta' ? (
+                t('productsIntro')
+              ) : (
+                <>
+                  All 10 traditional varieties come in fresh <strong>250 g</strong>{' '}
+                  packs. Use <strong>+</strong> and <strong>&minus;</strong> to build
+                  your cart, then send your complete order on WhatsApp.
+                </>
+              )}
             </SectionLead>
           </SectionHeader>
 
@@ -96,11 +103,13 @@ export function Products() {
           {totalItems > 0 && (
             <CartBanner>
               <CartBannerText>
-                You have <strong>{totalItems}</strong>{' '}
-                {totalItems === 1 ? 'pack' : 'packs'} ready in your cart.
+                {t('cartHasPacks', {
+                  count: totalItems,
+                  packs: t(totalItems === 1 ? 'packSingular' : 'packPlural'),
+                })}
               </CartBannerText>
               <ReviewCartBtn type="button" onClick={openCart}>
-                <span>Review Cart &amp; Checkout</span>
+                <span>{t('reviewCartCheckout')}</span>
                 <span aria-hidden="true">&rarr;</span>
               </ReviewCartBtn>
             </CartBanner>

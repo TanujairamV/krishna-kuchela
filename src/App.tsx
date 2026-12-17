@@ -9,6 +9,7 @@ import { Products } from './components/Products';
 import { Recipes } from './components/Recipes';
 import { KolamDivider, TempleBorder } from './components/shared';
 import { CartProvider } from './context/CartContext';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { theme } from './theme';
 
 const GlobalStyle = createGlobalStyle`
@@ -52,6 +53,10 @@ const GlobalStyle = createGlobalStyle`
     -webkit-font-smoothing: antialiased;
   }
 
+  html[lang='ta'] body {
+    line-height: 1.7;
+  }
+
   img {
     display: block;
     max-width: 100%;
@@ -66,6 +71,28 @@ const GlobalStyle = createGlobalStyle`
     color: ${({ theme: t }) => t.colors.ink};
     line-height: 1.24;
     letter-spacing: -0.01em;
+  }
+
+  html[lang='ta'] body h1,
+  html[lang='ta'] body h2,
+  html[lang='ta'] body h3 {
+    font-family: 'Noto Serif Tamil', ${({ theme: t }) => t.fonts.serif};
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  html[lang='ta'] body p,
+  html[lang='ta'] body a,
+  html[lang='ta'] body button,
+  html[lang='ta'] body dt,
+  html[lang='ta'] body dd,
+  html[lang='ta'] body li {
+    overflow-wrap: anywhere;
+  }
+
+  html[lang='ta'] body p,
+  html[lang='ta'] body li {
+    line-height: 1.7;
   }
 
   p {
@@ -112,26 +139,38 @@ const SkipLink = styled.a`
   }
 `;
 
+function LocalizedApp() {
+  const { t } = useLanguage();
+
+  return (
+    <>
+      <SkipLink href="#main-content">{t('skipToMain')}</SkipLink>
+      <TempleBorder aria-hidden="true" />
+      <Header />
+      <main id="main-content">
+        <Hero />
+        <KolamDivider />
+        <Products />
+        <About />
+        <Recipes />
+        <Contact />
+      </main>
+      <TempleBorder $bottom aria-hidden="true" />
+      <Footer />
+      <CartDrawer />
+    </>
+  );
+}
+
 export function App() {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <CartProvider>
-        <SkipLink href="#main-content">Skip to main content</SkipLink>
-        <TempleBorder aria-hidden="true" />
-        <Header />
-        <main id="main-content">
-          <Hero />
-          <KolamDivider />
-          <Products />
-          <About />
-          <Recipes />
-          <Contact />
-        </main>
-        <TempleBorder $bottom aria-hidden="true" />
-        <Footer />
-        <CartDrawer />
-      </CartProvider>
+      <LanguageProvider>
+        <CartProvider>
+          <LocalizedApp />
+        </CartProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

@@ -1,6 +1,7 @@
 import styled, { css, keyframes } from 'styled-components';
 import { useCart } from '../context/CartContext';
 import { Product } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const pulseIn = keyframes`
   0% { transform: scale(0.92); opacity: 0.6; }
@@ -201,15 +202,20 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { getQuantity, incrementItem, decrementItem, lastAddedId } = useCart();
+  const { lang, t } = useLanguage();
   const quantity = getQuantity(product.id);
   const justAdded = lastAddedId === product.id;
+  const localizedName =
+    lang === 'ta'
+      ? `${product.name.ta} (${product.name.en})`
+      : `${product.name.en} (${product.name.ta})`;
 
   return (
     <Card $inCart={quantity > 0}>
       <Media>
         <img
           src={product.image}
-          alt={`${product.nameEn} (${product.nameTa})`}
+          alt={localizedName}
           loading="lazy"
           decoding="async"
           width={600}
@@ -217,36 +223,44 @@ export function ProductCard({ product }: ProductCardProps) {
         />
         {quantity > 0 && (
           <CartBadgePill key={justAdded ? `${quantity}-pop` : 'static'}>
-            {quantity} in cart
+            {quantity} {t('inCart')}
           </CartBadgePill>
         )}
       </Media>
 
       <Body>
         <Title>
-          {product.nameEn}{' '}
-          <TamilName lang="ta">({product.nameTa})</TamilName>
+          {lang === 'ta' ? (
+            <>
+              {product.name.ta} <TamilName lang="en">({product.name.en})</TamilName>
+            </>
+          ) : (
+            <>
+              {product.name.en}{' '}
+              <TamilName lang="ta">({product.name.ta})</TamilName>
+            </>
+          )}
         </Title>
-        <Description>{product.description}</Description>
+        <Description>{product.description[lang]}</Description>
 
         <Footer>
           <PackWrap>
-            <PackSize>{product.packSize} pack</PackSize>
+            <PackSize>{product.packSize[lang]} {t('pack')}</PackSize>
             <PackStatus $active={quantity > 0}>
-              {quantity > 0 ? 'Added to cart' : 'Tap + to add'}
+              {quantity > 0 ? t('addedToCart') : t('tapToAdd')}
             </PackStatus>
           </PackWrap>
 
           <QuantityControl
             $active={quantity > 0}
             role="group"
-            aria-label={`Quantity controls for ${product.nameEn}`}
+            aria-label={t('quantityControls', { name: product.name[lang] })}
           >
             <StepButton
               type="button"
               onClick={() => decrementItem(product.id)}
               disabled={quantity === 0}
-              aria-label={`Remove one ${product.nameEn} from cart`}
+              aria-label={t('removeOneFromCart', { name: product.name[lang] })}
             >
               &minus;
             </StepButton>
@@ -255,7 +269,7 @@ export function ProductCard({ product }: ProductCardProps) {
               type="button"
               $primary
               onClick={() => incrementItem(product.id)}
-              aria-label={`Add one ${product.nameEn} to cart`}
+              aria-label={t('addOneToCart', { name: product.name[lang] })}
             >
               +
             </StepButton>

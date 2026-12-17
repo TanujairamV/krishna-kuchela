@@ -4,9 +4,9 @@ import { useCart } from '../context/CartContext';
 import {
   BRAND_NAME,
   BRAND_NAME_TA,
-  WHATSAPP_GREETING,
   buildWhatsAppUrl,
 } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Container, WhatsAppButton, WhatsAppIcon } from './shared';
 
 const badgePop = keyframes`
@@ -28,7 +28,9 @@ const HeaderInner = styled(Container)`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-block: 0.4rem;
   min-height: ${({ theme }) => theme.layout.headerHeight};
 `;
 
@@ -37,8 +39,15 @@ const BrandLink = styled.a`
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  flex-shrink: 0;
-  min-width: 0;
+  flex: 1 0 auto;
+
+  @media (max-width: 599px) {
+    flex: 0 0 100%;
+  }
+
+  @media (max-width: 479px) {
+    gap: 0.4rem;
+  }
 `;
 
 const BrandLogo = styled.img`
@@ -46,6 +55,10 @@ const BrandLogo = styled.img`
   width: auto;
   border-radius: 10px;
   box-shadow: ${({ theme }) => theme.shadows.sm};
+
+  @media (max-width: 479px) {
+    height: 36px;
+  }
 `;
 
 const BrandText = styled.span`
@@ -53,12 +66,17 @@ const BrandText = styled.span`
   flex-direction: column;
 `;
 
-const BrandName = styled.span`
-  font-family: ${({ theme }) => theme.fonts.serif};
+const BrandName = styled.span<{ $tamil: boolean }>`
+  font-family: ${({ theme, $tamil }) =>
+    $tamil ? `'Noto Serif Tamil', ${theme.fonts.serif}` : theme.fonts.serif};
   font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: ${({ $tamil }) => ($tamil ? 1.45 : 1.15)};
   color: ${({ theme }) => theme.colors.terracotta};
+
+  @media (max-width: 479px) {
+    font-size: ${({ $tamil }) => ($tamil ? '0.82rem' : '0.88rem')};
+  }
 
   @media (min-width: 480px) {
     font-size: 1.15rem;
@@ -70,6 +88,10 @@ const BrandSub = styled.span`
   font-size: 0.74rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.inkMuted};
+
+  @media (max-width: 539px) {
+    display: none;
+  }
 `;
 
 const DesktopNav = styled.nav`
@@ -100,8 +122,40 @@ const DesktopNav = styled.nav`
 const HeaderActions = styled.div`
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.35rem;
   flex-shrink: 0;
+  margin-left: auto;
+`;
+
+const LanguageToggle = styled.div`
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.surface};
+`;
+
+const LanguageOption = styled.button<{ $active: boolean }>`
+  min-height: 34px;
+  padding: 0.25rem 0.48rem;
+  border: 0;
+  border-radius: 999px;
+  background: ${({ theme, $active }) =>
+    $active ? theme.colors.terracotta : 'transparent'};
+  color: ${({ theme, $active }) =>
+    $active ? '#fffdf8' : theme.colors.inkMuted};
+  font-family: ${({ theme }) => theme.fonts.sans};
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+`;
+
+const LanguageDivider = styled.span`
+  color: ${({ theme }) => theme.colors.border};
+  font-size: 0.75rem;
+  line-height: 1;
 `;
 
 const CartButton = styled.button<{ $hasItems: boolean }>`
@@ -244,17 +298,19 @@ const MobileCta = styled(WhatsAppButton)`
 `;
 
 const navLinks = [
-  { href: '#products', label: 'Products' },
-  { href: '#about', label: 'About' },
-  { href: '#recipes', label: 'Recipes' },
-  { href: '#contact', label: 'Contact' },
-];
+  { href: '#products', label: 'products' },
+  { href: '#about', label: 'about' },
+  { href: '#recipes', label: 'recipes' },
+  { href: '#contact', label: 'contact' },
+] as const;
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const { totalItems, openCart } = useCart();
-  const waUrl = buildWhatsAppUrl(WHATSAPP_GREETING);
+  const { lang, setLang, t } = useLanguage();
+  const brand = lang === 'ta' ? BRAND_NAME_TA : BRAND_NAME;
+  const waUrl = buildWhatsAppUrl(t('greeting'));
   const externalProps = waUrl.startsWith('http')
     ? { target: '_blank', rel: 'noopener noreferrer' }
     : {};
@@ -274,30 +330,50 @@ export function Header() {
   return (
     <SiteHeader id="site-header">
       <HeaderInner>
-        <BrandLink href="#top" aria-label={`${BRAND_NAME} home`}>
-          <BrandLogo src="/logo.png" alt={`${BRAND_NAME} logo`} height={44} />
+        <BrandLink href="#top" aria-label={t('home', { brand })}>
+          <BrandLogo src="/logo.png" alt={t('home', { brand })} height={44} />
           <BrandText>
-            <BrandName>{BRAND_NAME}</BrandName>
-            <BrandSub lang="ta">{BRAND_NAME_TA}</BrandSub>
+            <BrandName $tamil={lang === 'ta'}>{brand}</BrandName>
+            <BrandSub lang={lang}>{lang === 'ta' ? BRAND_NAME : BRAND_NAME_TA}</BrandSub>
           </BrandText>
         </BrandLink>
 
-        <DesktopNav aria-label="Primary navigation">
+        <DesktopNav aria-label={t('primaryNavigation')}>
           {navLinks.map((link) => (
             <a key={link.href} href={link.href}>
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
         </DesktopNav>
 
         <HeaderActions>
+          <LanguageToggle role="group" aria-label={t('languageSelection')}>
+            <LanguageOption
+              type="button"
+              $active={lang === 'ta'}
+              aria-pressed={lang === 'ta'}
+              onClick={() => setLang('ta')}
+            >
+              தமிழ்
+            </LanguageOption>
+            <LanguageDivider aria-hidden="true">|</LanguageDivider>
+            <LanguageOption
+              type="button"
+              $active={lang === 'en'}
+              aria-pressed={lang === 'en'}
+              onClick={() => setLang('en')}
+            >
+              EN
+            </LanguageOption>
+          </LanguageToggle>
           <CartButton
             type="button"
             $hasItems={totalItems > 0}
             onClick={openCart}
-            aria-label={`Open cart, ${totalItems} ${
-              totalItems === 1 ? 'item' : 'items'
-            }`}
+            aria-label={t('openCart', {
+              count: totalItems,
+              items: t(totalItems === 1 ? 'item' : 'items'),
+            })}
           >
             <svg
               width="19"
@@ -314,7 +390,7 @@ export function Header() {
               <path d="M3 6h18" />
               <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
-            <CartLabel>Cart</CartLabel>
+            <CartLabel>{t('cart')}</CartLabel>
             <CartCountBadge key={totalItems} $active={totalItems > 0}>
               {totalItems}
             </CartCountBadge>
@@ -322,7 +398,7 @@ export function Header() {
 
           <HeaderCta href={waUrl} $size="sm" {...externalProps}>
             <WhatsAppIcon />
-            <span>WhatsApp</span>
+            <span>{t('whatsapp')}</span>
           </HeaderCta>
 
           <MenuToggle
@@ -330,7 +406,7 @@ export function Header() {
             type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label="Toggle navigation menu"
+            aria-label={t('toggleNavigation')}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
             <MenuBar $open={menuOpen} $index={0} />
@@ -341,14 +417,14 @@ export function Header() {
       </HeaderInner>
 
       <MobileMenuDrawer id="mobile-menu" hidden={!menuOpen}>
-        <MobileNav as="nav" aria-label="Mobile navigation">
+        <MobileNav as="nav" aria-label={t('mobileNavigation')}>
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
           <MobileCta
@@ -358,7 +434,7 @@ export function Header() {
             {...externalProps}
           >
             <WhatsAppIcon />
-            <span>Order on WhatsApp</span>
+            <span>{t('orderOnWhatsApp')}</span>
           </MobileCta>
         </MobileNav>
       </MobileMenuDrawer>

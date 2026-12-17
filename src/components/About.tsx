@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { BRAND_NAME, BRAND_NAME_TA } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Container, Eyebrow, Reveal, Section } from './shared';
 
 const AboutSection = styled(Section)`
@@ -38,32 +39,20 @@ const AboutCopy = styled.div`
 `;
 
 export function About() {
+  const { lang, t } = useLanguage();
+  const brand = lang === 'ta' ? BRAND_NAME_TA : BRAND_NAME;
+
   return (
     <AboutSection id="about">
       <Container>
         <Reveal>
           <AboutCard>
-            <Eyebrow>About Us</Eyebrow>
-            <h2>A Family Kitchen Rooted in Tamil Tradition</h2>
+            <Eyebrow>{t('aboutUs')}</Eyebrow>
+            <h2>{t('aboutTitle')}</h2>
             <AboutCopy>
-              <p>
-                {BRAND_NAME} (<span lang="ta">{BRAND_NAME_TA}</span>) is a
-                family-run South Indian small business built around honest,
-                traditional grains. Inspired by the timeless story of Krishna
-                and Kuchela, we honour the spirit of giving wholesome food with
-                sincerity and warmth.
-              </p>
-              <p>
-                We source clean millets and heritage Tamil rice varieties to
-                prepare small batches of ragi, pearl, sorghum, wheat, and
-                Mapillai Samba flakes alongside millet rava, Karupu Kavuni rice,
-                and foxtail flour—packed fresh in convenient 250 g pouches.
-              </p>
-              <p>
-                We keep ordering personal and simple: you connect directly with
-                our family on WhatsApp, and we make sure every pack reaches your
-                kitchen fresh and ready to cook.
-              </p>
+              <p>{t('aboutFirst', { brand })}</p>
+              <p>{t('aboutSecond')}</p>
+              <p>{t('aboutThird')}</p>
             </AboutCopy>
           </AboutCard>
         </Reveal>

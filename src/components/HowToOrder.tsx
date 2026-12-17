@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Container, Eyebrow, Reveal, Section, SectionHeader } from './shared';
 
 const StepsGrid = styled.ol`
@@ -48,40 +49,32 @@ const StepNumber = styled.span`
 `;
 
 export function HowToOrder() {
+  const { t } = useLanguage();
+
   return (
     <Section id="how-to-order">
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>Easy Ordering</Eyebrow>
-            <h2>How to Order in 3 Simple Steps</h2>
+            <Eyebrow>{t('easyOrdering')}</Eyebrow>
+            <h2>{t('howToOrderTitle')}</h2>
           </SectionHeader>
 
           <StepsGrid>
             <StepCard>
               <StepNumber>1</StepNumber>
-              <h3>Choose Your Variety</h3>
-              <p>
-                Browse our ten 250 g varieties above—from millet flakes and rava
-                to heirloom rice and foxtail flour.
-              </p>
+              <h3>{t('chooseVariety')}</h3>
+              <p>{t('chooseVarietyBody')}</p>
             </StepCard>
             <StepCard>
               <StepNumber>2</StepNumber>
-              <h3>Send Your Cart List</h3>
-              <p>
-                Use <strong>+</strong> and <strong>&minus;</strong> to add your
-                packs, then tap <strong>Checkout on WhatsApp</strong> with your
-                full item list ready to send.
-              </p>
+              <h3>{t('sendCart')}</h3>
+              <p>{t('sendCartBody')}</p>
             </StepCard>
             <StepCard>
               <StepNumber>3</StepNumber>
-              <h3>Confirm &amp; Receive</h3>
-              <p>
-                We reply during business hours to confirm stock, share order
-                details, and arrange fresh delivery.
-              </p>
+              <h3>{t('confirmReceive')}</h3>
+              <p>{t('confirmReceiveBody')}</p>
             </StepCard>
           </StepsGrid>
         </Reveal>

@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { recipes } from '../data/recipes';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   Container,
   Eyebrow,
@@ -194,17 +195,16 @@ const StepBullet = styled.span`
 `;
 
 export function Recipes() {
+  const { lang, t } = useLanguage();
+
   return (
     <Section id="recipes">
       <Container>
         <Reveal>
           <SectionHeader>
-            <Eyebrow>Kitchen Inspiration</Eyebrow>
-            <h2>5 Quick &amp; Wholesome Aval Recipes</h2>
-            <SectionLead>
-              Turn our fresh millet and heritage rice flakes into nourishing
-              breakfasts, festive sweets, and crispy tea-time snacks in minutes.
-            </SectionLead>
+            <Eyebrow>{t('kitchenInspiration')}</Eyebrow>
+            <h2>{t('recipesTitle')}</h2>
+            <SectionLead>{t('recipesIntro')}</SectionLead>
           </SectionHeader>
 
           <RecipesGrid>
@@ -213,35 +213,48 @@ export function Recipes() {
                 <RecipeMedia>
                   <img
                     src={recipe.image}
-                    alt={`${recipe.title} (${recipe.titleTa})`}
+                    alt={
+                      lang === 'ta'
+                        ? `${recipe.title.ta} (${recipe.title.en})`
+                        : `${recipe.title.en} (${recipe.title.ta})`
+                    }
                     loading="lazy"
                     decoding="async"
                     width={600}
                     height={450}
                   />
-                  <TimeBadge>{recipe.prepTime}</TimeBadge>
+                  <TimeBadge>{recipe.prepTime[lang]}</TimeBadge>
                 </RecipeMedia>
 
                 <RecipeBody>
-                  <RecipeCategory>{recipe.category}</RecipeCategory>
+                  <RecipeCategory>{recipe.category[lang]}</RecipeCategory>
                   <RecipeTitle>
-                    {recipe.title}{' '}
-                    <TamilTitle lang="ta">({recipe.titleTa})</TamilTitle>
+                    {lang === 'ta' ? (
+                      <>
+                        {recipe.title.ta}{' '}
+                        <TamilTitle lang="en">({recipe.title.en})</TamilTitle>
+                      </>
+                    ) : (
+                      <>
+                        {recipe.title.en}{' '}
+                        <TamilTitle lang="ta">({recipe.title.ta})</TamilTitle>
+                      </>
+                    )}
                   </RecipeTitle>
-                  <RecipeDesc>{recipe.description}</RecipeDesc>
+                  <RecipeDesc>{recipe.intro[lang]}</RecipeDesc>
 
                   <RecommendedTag>
-                    Try with: {recipe.recommendedAval}
+                    {t('tryWith', { aval: recipe.recommendedAval[lang] })}
                   </RecommendedTag>
 
-                  <StepsHeading>Simple Preparation</StepsHeading>
+                  <StepsHeading>{t('simplePreparation')}</StepsHeading>
                   <StepsList>
                     {recipe.steps.map((step, stepIndex) => (
                       <StepItem key={stepIndex}>
                         <StepBullet aria-hidden="true">
                           {stepIndex + 1}
                         </StepBullet>
-                        <span>{step}</span>
+                        <span>{step[lang]}</span>
                       </StepItem>
                     ))}
                   </StepsList>

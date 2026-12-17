@@ -1,9 +1,12 @@
+import type { Language } from '../i18n/LanguageContext';
+import { translations } from '../i18n/translations';
+import type { Localized } from '../i18n/translations';
+
 export interface Product {
   id: string;
-  nameEn: string;
-  nameTa: string;
-  packSize: string;
-  description: string;
+  name: Localized;
+  packSize: Localized;
+  description: Localized;
   image: string;
 }
 
@@ -24,9 +27,6 @@ export const WHATSAPP_BUSINESS_NUMBER: string =
 
 export const whatsappNumber = WHATSAPP_BUSINESS_NUMBER;
 
-export const WHATSAPP_GREETING =
-  "Hi Krishna Kuchela Kudil, I'd like to enquire about ordering aval and millet products. Please share availability and delivery details.";
-
 export function buildWhatsAppUrl(message: string): string {
   const digits = WHATSAPP_BUSINESS_NUMBER.replace(/\D/g, '');
   if (!digits) {
@@ -35,116 +35,152 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildCartWhatsAppMessage(items: CartItemEntry[]): string {
+export function buildCartWhatsAppMessage(
+  items: CartItemEntry[],
+  lang: Language = 'en'
+): string {
   if (items.length === 0) {
-    return WHATSAPP_GREETING;
+    return translations.greeting[lang];
   }
 
   const itemLines = items.map(
     ({ product, quantity }, idx) =>
-      `${idx + 1}. ${product.nameEn} (${product.nameTa}) [${product.packSize}] × ${quantity}`
+      `${idx + 1}. ${product.name.en} (${product.name.ta}) [${product.packSize[lang]}] × ${quantity}`
   );
   const totalPacks = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return [
-    `Hi ${BRAND_NAME}, I'd like to place an order:`,
+    translations.orderMessageIntro[lang],
     '',
     ...itemLines,
     '',
-    `Total packs: ${totalPacks}`,
-    'Please confirm availability and delivery details.',
+    translations.orderMessageTotal[lang].replace('{{count}}', String(totalPacks)),
+    translations.orderMessageConfirm[lang],
   ].join('\n');
+}
+
+function requireTranslations() {
+  return {
+    translations: {
+      greeting: {
+        en: "Hi Krishna Kuchela Kudil, I'd like to enquire about ordering aval and millet products. Please share availability and delivery details.",
+        ta: 'வணக்கம் கிருஷ்ண குசேலா குடில், அவல் மற்றும் சிறுதானியப் பொருட்களை ஆர்டர் செய்ய விரும்புகிறேன். கிடைக்கும் பொருட்கள், விநியோக விவரங்களைச் சொல்லுங்கள்.',
+      },
+      orderMessageIntro: {
+        en: "Hi Krishna Kuchela Kudil, I'd like to place an order:",
+        ta: 'வணக்கம் கிருஷ்ண குசேலா குடில், இந்தப் பொருட்களை ஆர்டர் செய்ய விரும்புகிறேன்:',
+      },
+      orderMessageTotal: {
+        en: 'Total packs: {{count}}',
+        ta: 'மொத்தப் பொட்டலங்கள்: {{count}}',
+      },
+      orderMessageConfirm: {
+        en: 'Please confirm availability and delivery details.',
+        ta: 'பொருட்கள் கிடைப்பதையும் விநியோக விவரங்களையும் உறுதிசெய்யுங்கள்.',
+      },
+    },
+  };
 }
 
 export const products: Product[] = [
   {
     id: 'ragi-flakes',
-    nameEn: 'Ragi Flakes',
-    nameTa: 'ராகி அவல்',
-    packSize: '250 g',
-    description:
-      'Wholesome finger millet flakes rich in calcium and fibre for quick breakfasts and snacks.',
+    name: { en: 'Ragi Flakes', ta: 'ராகி அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Wholesome finger millet flakes rich in calcium and fibre for quick breakfasts and snacks.',
+      ta: 'கால்சியமும் நார்ச்சத்தும் நிறைந்த கேழ்வரகு அவல். காலை உணவாகவும் சிற்றுண்டியாகவும் எளிதில் செய்யலாம்.',
+    },
     image: '/images/ragi-flakes.svg',
   },
   {
     id: 'pearl-flakes',
-    nameEn: 'Pearl Flakes',
-    nameTa: 'கம்பு அவல்',
-    packSize: '250 g',
-    description:
-      'Lightly roasted pearl millet flakes with an earthy aroma and satisfying crunch.',
+    name: { en: 'Pearl Flakes', ta: 'கம்பு அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Lightly roasted pearl millet flakes with an earthy aroma and satisfying crunch.',
+      ta: 'லேசாக வறுத்த கம்பு அவல். மண் மணத்துடன் மொறுமொறுப்பாக இருக்கும்.',
+    },
     image: '/images/pearl-flakes.svg',
   },
   {
     id: 'white-sorghum-flakes',
-    nameEn: 'White Sorghum Flakes',
-    nameTa: 'வெள்ளை சோள அவல்',
-    packSize: '250 g',
-    description:
-      'Mild, crisp white jowar flakes ideal for tempering, porridge, or savoury aval.',
+    name: { en: 'White Sorghum Flakes', ta: 'வெள்ளை சோள அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Mild, crisp white jowar flakes ideal for tempering, porridge, or savoury aval.',
+      ta: 'மென்மையான சுவையும் மொறுமொறுப்பும் கொண்ட வெள்ளைச் சோள அவல். உப்புமா, கஞ்சி செய்ய ஏற்றது.',
+    },
     image: '/images/white-sorghum-flakes.svg',
   },
   {
     id: 'red-sorghum-flakes',
-    nameEn: 'Red Sorghum Flakes',
-    nameTa: 'சிவப்பு சோள அவல்',
-    packSize: '250 g',
-    description:
-      'Nutty, antioxidant-rich red jowar flakes great for sweet jaggery or spiced dishes.',
+    name: { en: 'Red Sorghum Flakes', ta: 'சிவப்பு சோள அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Nutty, antioxidant-rich red jowar flakes great for sweet jaggery or spiced dishes.',
+      ta: 'சத்துகள் நிறைந்த சிவப்பு சோள அவல். வெல்லம் சேர்த்தும் காரமாகவும் செய்து சாப்பிடலாம்.',
+    },
     image: '/images/red-sorghum-flakes.svg',
   },
   {
     id: 'wheat-flakes',
-    nameEn: 'Wheat Flakes',
-    nameTa: 'கோதுமை அவல்',
-    packSize: '250 g',
-    description:
-      'Hearty whole-wheat flakes that cook softly for comforting morning upma and payasam.',
+    name: { en: 'Wheat Flakes', ta: 'கோதுமை அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Hearty whole-wheat flakes that cook softly for comforting morning upma and payasam.',
+      ta: 'முழுக் கோதுமையில் செய்த அவல். மென்மையாக வேகும்; உப்புமா, பாயசம் செய்யலாம்.',
+    },
     image: '/images/wheat-flakes.svg',
   },
   {
     id: 'mapillai-samba-flakes',
-    nameEn: 'Mapillai Samba Flakes',
-    nameTa: 'மாப்பிள்ளை சம்பா அவல்',
-    packSize: '250 g',
-    description:
-      'Traditional red heritage rice flakes prized for strength, deep flavour, and natural bran.',
+    name: { en: 'Mapillai Samba Flakes', ta: 'மாப்பிள்ளை சம்பா அவல்' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Traditional red heritage rice flakes prized for strength, deep flavour, and natural bran.',
+      ta: 'பாரம்பரிய மாப்பிள்ளை சம்பா நெல்லில் செய்த அவல். செறிவான சுவையும் இயற்கையான தவிடும் கொண்டது.',
+    },
     image: '/images/mapillai-samba-flakes.svg',
   },
   {
     id: 'ragi-rava',
-    nameEn: 'Ragi Rava',
-    nameTa: 'ராகி ரவை',
-    packSize: '250 g',
-    description:
-      'Coarsely milled finger millet semolina suited for fluffy upma, idli, and warm porridge.',
+    name: { en: 'Ragi Rava', ta: 'ராகி ரவை' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Coarsely milled finger millet semolina suited for fluffy upma, idli, and warm porridge.',
+      ta: 'கேழ்வரகைச் சற்று கொரகொரப்பாக அரைத்த ரவை. உப்புமா, இட்லி, கஞ்சி செய்யலாம்.',
+    },
     image: '/images/ragi-rava.svg',
   },
   {
     id: 'pearl-rava',
-    nameEn: 'Pearl Rava',
-    nameTa: 'கம்பு ரவை',
-    packSize: '250 g',
-    description:
-      'Nutty pearl millet rava crafted for wholesome South Indian tiffin and khichdi.',
+    name: { en: 'Pearl Rava', ta: 'கம்பு ரவை' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Nutty pearl millet rava crafted for wholesome South Indian tiffin and khichdi.',
+      ta: 'மணமுள்ள கம்பு ரவை. சத்தான சிற்றுண்டி, கிச்சடி செய்ய ஏற்றது.',
+    },
     image: '/images/pearl-rava.svg',
   },
   {
     id: 'karupu-kavuni-rice',
-    nameEn: 'Karupu Kavuni Rice',
-    nameTa: 'கருப்பு கவுணி அரிசி',
-    packSize: '250 g',
-    description:
-      'Aromatic heirloom black rice celebrated in Tamil tradition for festive sweet and savoury bowls.',
+    name: { en: 'Karupu Kavuni Rice', ta: 'கருப்பு கவுணி அரிசி' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Aromatic heirloom black rice celebrated in Tamil tradition for festive sweet and savoury bowls.',
+      ta: 'மரபுவழி கருப்பு கவுணி அரிசி. மணமும் சுவையும் நிறைந்தது; இனிப்பு, கார உணவுகள் செய்யலாம்.',
+    },
     image: '/images/karupu-kavuni-rice.svg',
   },
   {
     id: 'foxtail-flour',
-    nameEn: 'Foxtail Flour',
-    nameTa: 'தினை மாவு',
-    packSize: '250 g',
-    description:
-      'Finely ground foxtail millet flour for soft dosas, laddus, puttu, and everyday baking.',
+    name: { en: 'Foxtail Flour', ta: 'தினை மாவு' },
+    packSize: { en: '250 g', ta: '250 கி' },
+    description: {
+      en: 'Finely ground foxtail millet flour for soft dosas, laddus, puttu, and everyday baking.',
+      ta: 'மென்மையாக அரைத்த தினை மாவு. தோசை, லட்டு, புட்டு மற்றும் பலகாரங்கள் செய்யலாம்.',
+    },
     image: '/images/foxtail-flour.svg',
   },
 ];

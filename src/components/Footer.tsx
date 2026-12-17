@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { BRAND_NAME, BRAND_NAME_TA } from '../data/products';
+import { useLanguage } from '../i18n/LanguageContext';
 import { Container } from './shared';
 
 const SiteFooter = styled.footer`
@@ -20,8 +21,9 @@ const FooterInner = styled(Container)`
   }
 `;
 
-const FooterTitle = styled.p`
-  font-family: ${({ theme }) => theme.fonts.serif};
+const FooterTitle = styled.p<{ $tamil: boolean }>`
+  font-family: ${({ theme, $tamil }) =>
+    $tamil ? `'Noto Serif Tamil', ${theme.fonts.serif}` : theme.fonts.serif};
   font-size: 1.2rem;
   font-weight: 700;
   color: ${({ theme }) => theme.colors.brassLight};
@@ -81,30 +83,34 @@ const BackToTop = styled.a`
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { lang, t } = useLanguage();
+  const brand = lang === 'ta' ? BRAND_NAME_TA : BRAND_NAME;
 
   return (
     <SiteFooter>
       <FooterInner>
         <div>
-          <FooterTitle>
-            {BRAND_NAME}{' '}
-            <FooterTamil lang="ta">({BRAND_NAME_TA})</FooterTamil>
+          <FooterTitle $tamil={lang === 'ta'}>
+            {brand}{' '}
+            <FooterTamil lang={lang}>
+              ({lang === 'ta' ? BRAND_NAME : BRAND_NAME_TA})
+            </FooterTamil>
           </FooterTitle>
           <FooterCopy>
-            &copy; {year} {BRAND_NAME}. All rights reserved.
+            {t('copyright', { year, brand })}
           </FooterCopy>
           {/* TODO: Add FSSAI registration number once issued */}
         </div>
 
-        <FooterLinks aria-label="Footer navigation">
-          <a href="#products">Products</a>
-          <a href="#about">About</a>
-          <a href="#recipes">Recipes</a>
-          <a href="#contact">Contact</a>
+        <FooterLinks aria-label={t('footerNavigation')}>
+          <a href="#products">{t('products')}</a>
+          <a href="#about">{t('about')}</a>
+          <a href="#recipes">{t('recipes')}</a>
+          <a href="#contact">{t('contact')}</a>
         </FooterLinks>
 
-        <BackToTop href="#top" aria-label="Back to top">
-          <span>Back to top</span>
+        <BackToTop href="#top" aria-label={t('backToTopLabel')}>
+          <span>{t('backToTop')}</span>
           <span aria-hidden="true">&uarr;</span>
         </BackToTop>
       </FooterInner>
