@@ -111,17 +111,6 @@ export function Contact() {
               <Eyebrow>{t('getInTouch')}</Eyebrow>
               <h2>{t('orderDirect')}</h2>
               <ContactLead>{t('contactLead', { brand })}</ContactLead>
-
-              <ContactDetails>
-                <div>
-                  <dt>{t('deliveryArea')}</dt>
-                  <dd>{t('deliveryDetails')}</dd>
-                </div>
-                <div>
-                  <dt>{t('supportHours')}</dt>
-                  <dd>{t('supportDetails')}</dd>
-                </div>
-              </ContactDetails>
             </ContactInfo>
 
             <ContactCtaBox>

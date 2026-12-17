@@ -158,16 +158,6 @@ export const translations = {
     en: 'Have a question about our millet flakes, rava, rice, or flour, or want to place a mixed family order with {{brand}}? Message us directly and we will be glad to help.',
     ta: 'எங்கள் சிறுதானிய அவல், ரவை, அரிசி அல்லது மாவு பற்றி ஏதேனும் கேள்வியா? பல பொருட்களாக சேர்த்து ஆர்டர் செய்ய வேண்டுமா? {{brand}}-க்கு நேரடியாகச் செய்தி அனுப்புங்கள்; உதவ மகிழ்வோம்.',
   },
-  deliveryArea: { en: 'Delivery Area', ta: 'விநியோகப் பகுதிகள்' },
-  deliveryDetails: {
-    en: 'Local delivery in Chennai (Adyar, Mylapore, T. Nagar, Velachery, Tambaram & nearby areas) and courier dispatch across Tamil Nadu.',
-    ta: 'சென்னையில் அடையாறு, மயிலாப்பூர், தி. நகர், வேளச்சேரி, தாம்பரம் மற்றும் அருகிலுள்ள பகுதிகளில் நேரடி விநியோகம். தமிழ்நாடு முழுவதும் கூரியர் அனுப்பப்படும்.',
-  },
-  supportHours: { en: 'Order & Support Hours', ta: 'ஆர்டர் மற்றும் உதவி நேரம்' },
-  supportDetails: {
-    en: 'Monday to Saturday, 9:00 AM – 7:00 PM IST. Messages sent after hours or on Sundays are answered the next working morning.',
-    ta: 'திங்கள் முதல் சனி வரை, காலை 9 மணி முதல் மாலை 7 மணி வரை. மற்ற நேரங்களிலும் ஞாயிற்றுக்கிழமையிலும் வரும் செய்திகளுக்கு அடுத்த வேலைநாளில் பதில் அளிப்போம்.',
-  },
   readyToOrder: { en: 'Ready to order fresh packs?', ta: 'புதுப் பொட்டலங்களை ஆர்டர் செய்யலாமா?' },
   contactCtaNote: {
     en: 'Tap below to start a WhatsApp chat with our family team.',
