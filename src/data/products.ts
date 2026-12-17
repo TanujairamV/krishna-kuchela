@@ -13,7 +13,7 @@ export interface CartItemEntry {
 }
 
 export const BRAND_NAME = 'Krishna Kuchela Kudil';
-export const BRAND_NAME_TA = 'கிருஷ்ணா குசேலா குடில்';
+export const BRAND_NAME_TA = 'கிருஷ்ண குசேலா குடில்';
 
 /**
  * Configurable WhatsApp Business Number (country code + digits, e.g. 919876543210).
