@@ -53,11 +53,12 @@ const BrandLink = styled.a`
 const BrandLogo = styled.img`
   height: 44px;
   width: auto;
-  border-radius: 10px;
+  border-radius: 50%;
+  object-fit: cover;
   box-shadow: ${({ theme }) => theme.shadows.sm};
 
   @media (max-width: 479px) {
-    height: 36px;
+    height: 44px;
   }
 `;
 
@@ -75,7 +76,7 @@ const BrandName = styled.span<{ $tamil: boolean }>`
   color: ${({ theme }) => theme.colors.terracotta};
 
   @media (max-width: 479px) {
-    font-size: ${({ $tamil }) => ($tamil ? '0.82rem' : '0.88rem')};
+    font-size: ${({ $tamil }) => ($tamil ? '0.95rem' : '1rem')};
   }
 
   @media (min-width: 480px) {

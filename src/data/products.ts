@@ -91,7 +91,7 @@ export const products: Product[] = [
       en: 'Wholesome finger millet flakes rich in calcium and fibre for quick breakfasts and snacks.',
       ta: 'கால்சியமும் நார்ச்சத்தும் நிறைந்த கேழ்வரகு அவல். காலை உணவாகவும் சிற்றுண்டியாகவும் எளிதில் செய்யலாம்.',
     },
-    image: '/images/ragi-flakes.svg',
+    image: '/images/ragi-flakes.jpeg',
   },
   {
     id: 'pearl-flakes',
@@ -101,7 +101,7 @@ export const products: Product[] = [
       en: 'Lightly roasted pearl millet flakes with an earthy aroma and satisfying crunch.',
       ta: 'லேசாக வறுத்த கம்பு அவல். மண் மணத்துடன் மொறுமொறுப்பாக இருக்கும்.',
     },
-    image: '/images/pearl-flakes.svg',
+    image: '/images/pearl-flakes.jpeg',
   },
   {
     id: 'white-sorghum-flakes',
@@ -111,7 +111,7 @@ export const products: Product[] = [
       en: 'Mild, crisp white jowar flakes ideal for tempering, porridge, or savoury aval.',
       ta: 'மென்மையான சுவையும் மொறுமொறுப்பும் கொண்ட வெள்ளைச் சோள அவல். உப்புமா, கஞ்சி செய்ய ஏற்றது.',
     },
-    image: '/images/white-sorghum-flakes.svg',
+    image: '/images/white-sorghum-flakes.jpeg',
   },
   {
     id: 'red-sorghum-flakes',
@@ -121,7 +121,7 @@ export const products: Product[] = [
       en: 'Nutty, antioxidant-rich red jowar flakes great for sweet jaggery or spiced dishes.',
       ta: 'சத்துகள் நிறைந்த சிவப்பு சோள அவல். வெல்லம் சேர்த்தும் காரமாகவும் செய்து சாப்பிடலாம்.',
     },
-    image: '/images/red-sorghum-flakes.svg',
+    image: '/images/red-sorghum-flakes.jpeg',
   },
   {
     id: 'wheat-flakes',
@@ -131,7 +131,7 @@ export const products: Product[] = [
       en: 'Hearty whole-wheat flakes that cook softly for comforting morning upma and payasam.',
       ta: 'முழுக் கோதுமையில் செய்த அவல். மென்மையாக வேகும்; உப்புமா, பாயசம் செய்யலாம்.',
     },
-    image: '/images/wheat-flakes.svg',
+    image: '/images/wheat-flakes.jpeg',
   },
   {
     id: 'mapillai-samba-flakes',
@@ -141,7 +141,7 @@ export const products: Product[] = [
       en: 'Traditional red heritage rice flakes prized for strength, deep flavour, and natural bran.',
       ta: 'பாரம்பரிய மாப்பிள்ளை சம்பா நெல்லில் செய்த அவல். செறிவான சுவையும் இயற்கையான தவிடும் கொண்டது.',
     },
-    image: '/images/mapillai-samba-flakes.svg',
+    image: '/images/mapillai-samba-flakes.jpeg',
   },
   {
     id: 'ragi-rava',
@@ -151,7 +151,7 @@ export const products: Product[] = [
       en: 'Coarsely milled finger millet semolina suited for fluffy upma, idli, and warm porridge.',
       ta: 'கேழ்வரகைச் சற்று கொரகொரப்பாக அரைத்த ரவை. உப்புமா, இட்லி, கஞ்சி செய்யலாம்.',
     },
-    image: '/images/ragi-rava.svg',
+    image: '/images/ragi-rava.jpeg',
   },
   {
     id: 'pearl-rava',
@@ -161,7 +161,7 @@ export const products: Product[] = [
       en: 'Nutty pearl millet rava crafted for wholesome South Indian tiffin and khichdi.',
       ta: 'மணமுள்ள கம்பு ரவை. சத்தான சிற்றுண்டி, கிச்சடி செய்ய ஏற்றது.',
     },
-    image: '/images/pearl-rava.svg',
+    image: '/images/pearl-rava.jpeg',
   },
   {
     id: 'karupu-kavuni-rice',
@@ -171,7 +171,7 @@ export const products: Product[] = [
       en: 'Aromatic heirloom black rice celebrated in Tamil tradition for festive sweet and savoury bowls.',
       ta: 'மரபுவழி கருப்பு கவுணி அரிசி. மணமும் சுவையும் நிறைந்தது; இனிப்பு, கார உணவுகள் செய்யலாம்.',
     },
-    image: '/images/karupu-kavuni-rice.svg',
+    image: '/images/karupu-kavuni-rice.jpeg',
   },
   {
     id: 'foxtail-flour',
@@ -181,6 +181,6 @@ export const products: Product[] = [
       en: 'Finely ground foxtail millet flour for soft dosas, laddus, puttu, and everyday baking.',
       ta: 'மென்மையாக அரைத்த தினை மாவு. தோசை, லட்டு, புட்டு மற்றும் பலகாரங்கள் செய்யலாம்.',
     },
-    image: '/images/foxtail-flour.svg',
+    image: '/images/foxtail-flour.jpeg',
   },
 ];

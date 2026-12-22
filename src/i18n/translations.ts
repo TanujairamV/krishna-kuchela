@@ -170,6 +170,15 @@ export const translations = {
   },
   backToTop: { en: 'Back to top', ta: 'மேலே செல்லுங்கள்' },
   backToTopLabel: { en: 'Back to top', ta: 'பக்கத்தின் தொடக்கத்திற்குச் செல்லுங்கள்' },
+  marqueeLine1: { en: 'Simplicity, health.', ta: 'எளிமை, ஆரோக்கியம்' },
+  marqueeLine2: {
+    en: 'Instead of imported oats, let us eat millets grown in our own land.',
+    ta: 'இறக்குமதி செய்யும் ஓட்ஸுக்கு பதில், நமது நாட்டில் விளையும் சிறுதானியங்களை சாப்பிடுவோம்.',
+  },
+  marqueeLine3: {
+    en: 'Millets nourish not only the body, but also save groundwater.',
+    ta: 'சிறுதானிய உணவுகளால் உடல் ஆரோக்கியம் மட்டுமல்ல, நிலத்தடி நீரையும் சேமிக்கலாம்.',
+  },
   yourCart: { en: 'Your Cart', ta: 'உங்கள் கூடை' },
   closeCart: { en: 'Close cart', ta: 'கூடையை மூடவும்' },
   emptyCart: { en: 'Your cart is empty', ta: 'உங்கள் கூடை காலியாக உள்ளது' },

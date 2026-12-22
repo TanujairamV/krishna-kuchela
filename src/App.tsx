@@ -4,6 +4,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Marquee } from './components/Marquee';
 import { Hero } from './components/Hero';
 import { Products } from './components/Products';
 import { Recipes } from './components/Recipes';
@@ -147,6 +148,7 @@ function LocalizedApp() {
       <SkipLink href="#main-content">{t('skipToMain')}</SkipLink>
       <TempleBorder aria-hidden="true" />
       <Header />
+      <Marquee />
       <main id="main-content">
         <Hero />
         <KolamDivider />
