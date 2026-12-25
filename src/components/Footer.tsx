@@ -107,6 +107,7 @@ export function Footer() {
           <a href="#about">{t('about')}</a>
           <a href="#recipes">{t('recipes')}</a>
           <a href="#contact">{t('contact')}</a>
+          <a href="#location">{t('location')}</a>
         </FooterLinks>
 
         <BackToTop href="#top" aria-label={t('backToTopLabel')}>

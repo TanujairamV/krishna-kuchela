@@ -71,7 +71,7 @@ const ReviewCartBtn = styled.button`
 `;
 
 export function Products() {
-  const { totalItems, openCart } = useCart();
+  const { totalItems, totalPrice, openCart } = useCart();
   const { lang, t } = useLanguage();
 
   return (
@@ -87,8 +87,9 @@ export function Products() {
               ) : (
                 <>
                   All 10 traditional varieties come in fresh <strong>250 g</strong>{' '}
-                  packs. Use <strong>+</strong> and <strong>&minus;</strong> to build
-                  your cart, then send your complete order on WhatsApp.
+                  packs at <strong>₹40</strong> each. Use <strong>+</strong> and{' '}
+                  <strong>&minus;</strong> to build your cart, then send your
+                  complete order on WhatsApp.
                 </>
               )}
             </SectionLead>
@@ -106,6 +107,7 @@ export function Products() {
                 {t('cartHasPacks', {
                   count: totalItems,
                   packs: t(totalItems === 1 ? 'packSingular' : 'packPlural'),
+                  amount: totalPrice,
                 })}
               </CartBannerText>
               <ReviewCartBtn type="button" onClick={openCart}>

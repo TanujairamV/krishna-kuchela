@@ -4,6 +4,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { Location } from './components/Location';
 import { Marquee } from './components/Marquee';
 import { Hero } from './components/Hero';
 import { Products } from './components/Products';
@@ -42,6 +43,21 @@ const GlobalStyle = createGlobalStyle`
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(${({ theme: t }) => t.layout.headerHeight} + 16px);
+  }
+
+  @media (max-width: 599px) {
+    html {
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    footer {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
   }
 
   body {
@@ -156,6 +172,7 @@ function LocalizedApp() {
         <About />
         <Recipes />
         <Contact />
+        <Location />
       </main>
       <TempleBorder $bottom aria-hidden="true" />
       <Footer />

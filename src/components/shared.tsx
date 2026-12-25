@@ -93,6 +93,10 @@ export const Eyebrow = styled.p`
 
 export const Section = styled.section`
   padding-block: 3.5rem;
+
+  @media (max-width: 599px) {
+    padding-block: 2.25rem;
+  }
 `;
 
 export const SectionHeader = styled.div`

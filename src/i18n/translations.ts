@@ -11,6 +11,10 @@ export const translations = {
   mobileNavigation: { en: 'Mobile navigation', ta: 'கைப்பேசி வழிசெலுத்தல்' },
   footerNavigation: { en: 'Footer navigation', ta: 'அடிக்குறிப்பு வழிசெலுத்தல்' },
   home: { en: '{{brand}} home', ta: '{{brand}} முகப்பு' },
+  homeTab: { en: 'Home', ta: 'முகப்பு' },
+  shopTab: { en: 'Shop', ta: 'பொருள்' },
+  location: { en: 'Location', ta: 'இடம்' },
+  locationTab: { en: 'Location', ta: 'இடம்' },
   products: { en: 'Products', ta: 'பொருட்கள்' },
   about: { en: 'About', ta: 'எங்களைப் பற்றி' },
   recipes: { en: 'Recipes', ta: 'சமையல் குறிப்புகள்' },
@@ -33,6 +37,7 @@ export const translations = {
     en: 'Toggle navigation menu',
     ta: 'வழிசெலுத்தல் பட்டியைத் திறக்கவும் அல்லது மூடவும்',
   },
+  menu: { en: 'Menu', ta: 'மெனு' },
   languageSelection: { en: 'Language', ta: 'மொழி' },
   ourStory: { en: 'Our Story', ta: 'எங்கள் கதை' },
   heroTitle: {
@@ -76,12 +81,12 @@ export const translations = {
     ta: 'புதிதான சிறுதானிய அவல், ரவை, அரிசி, மாவு',
   },
   productsIntro: {
-    en: 'All 10 traditional varieties come in fresh 250 g packs. Use + and − to build your cart, then send your complete order on WhatsApp.',
-    ta: 'எங்கள் 10 பாரம்பரிய வகைகளும் புதிதாக 250 கி பொட்டலங்களில் கிடைக்கும். + மற்றும் − குறிகளைத் தொட்டு கூடையில் சேர்த்து, முழு ஆர்டரையும் வாட்ஸ்அப்பில் அனுப்புங்கள்.',
+    en: 'All 10 traditional varieties come in fresh 250 g packs at ₹40 each. Use + and − to build your cart, then send your complete order on WhatsApp.',
+    ta: 'எங்கள் 10 பாரம்பரிய வகைகளும் புதிதாக 250 கி பொட்டலங்களில் ஒவ்வொன்றும் ₹40-க்கு கிடைக்கும். + மற்றும் − குறிகளைத் தொட்டு கூடையில் சேர்த்து, முழு ஆர்டரையும் வாட்ஸ்அப்பில் அனுப்புங்கள்.',
   },
   cartHasPacks: {
-    en: 'You have {{count}} {{packs}} ready in your cart.',
-    ta: 'உங்கள் கூடையில் {{count}} {{packs}} ஆர்டர் செய்யத் தயாராக உள்ளன.',
+    en: 'You have {{count}} {{packs}} (₹{{amount}}) ready in your cart.',
+    ta: 'உங்கள் கூடையில் {{count}} {{packs}} (₹{{amount}}) ஆர்டர் செய்யத் தயாராக உள்ளன.',
   },
   packSingular: { en: 'pack', ta: 'பொட்டலம்' },
   packPlural: { en: 'packs', ta: 'பொட்டலங்கள்' },
@@ -164,6 +169,18 @@ export const translations = {
     ta: 'எங்கள் குடும்பத்தினருடன் வாட்ஸ்அப்பில் பேசக் கீழே உள்ள பொத்தானைத் தொடுங்கள்.',
   },
   messageOnWhatsApp: { en: 'Message on WhatsApp', ta: 'வாட்ஸ்அப்பில் செய்தி அனுப்புங்கள்' },
+  visitUs: { en: 'Visit Us', ta: 'நேரில் வாருங்கள்' },
+  locationTitle: { en: 'Find Us on Google Maps', ta: 'எங்கள் இடத்தைக் காணுங்கள்' },
+  locationLead: {
+    en: 'Visit {{brand}} directly to pick up fresh packs of aval, millet rava, traditional rice, and flour. Tap below to open directions in Google Maps.',
+    ta: 'புதிதான அவல், சிறுதானிய ரவை, பாரம்பரிய அரிசி, மாவு ஆகியவற்றை நேரில் பெற {{brand}}-க்கு வாருங்கள். வழித்தடத்திற்கு கூகுள் மேப்ஸைத் திறக்கவும்.',
+  },
+  locationCardTitle: { en: 'Google Maps Directions', ta: 'கூகுள் மேப்ஸ் வழித்தடம்' },
+  locationCardHint: {
+    en: 'Opens our exact store pin in Google Maps.',
+    ta: 'கூகுள் மேப்ஸில் எங்கள் சரியான இடத்தைத் திறக்கும்.',
+  },
+  openGoogleMaps: { en: 'Open in Google Maps', ta: 'கூகுள் மேப்ஸில் திறக்கவும்' },
   copyright: {
     en: '© {{year}} {{brand}}. All rights reserved.',
     ta: '© {{year}} {{brand}}. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
@@ -202,6 +219,7 @@ export const translations = {
     ta: '{{name}} எண்ணிக்கையை அதிகரிக்கவும்',
   },
   totalItems: { en: 'Total Items', ta: 'மொத்தப் பொருட்கள்' },
+  totalAmount: { en: 'Total Amount', ta: 'மொத்தத் தொகை' },
   checkoutWhatsApp: { en: 'Checkout on WhatsApp', ta: 'வாட்ஸ்அப்பில் ஆர்டர் செய்யுங்கள்' },
   cartFooterHint: {
     en: 'Send your selected items directly to {{brand}} on WhatsApp to confirm stock and delivery details.',
@@ -217,6 +235,7 @@ export const translations = {
     ta: 'வணக்கம் கிருஷ்ண குசேலா குடில், இந்தப் பொருட்களை ஆர்டர் செய்ய விரும்புகிறேன்:',
   },
   orderMessageTotal: { en: 'Total packs: {{count}}', ta: 'மொத்தப் பொட்டலங்கள்: {{count}}' },
+  orderMessageAmount: { en: 'Estimated total: ₹{{amount}}', ta: 'மொத்தத் தொகை: ₹{{amount}}' },
   orderMessageConfirm: {
     en: 'Please confirm availability and delivery details.',
     ta: 'பொருட்கள் கிடைப்பதையும் விநியோக விவரங்களையும் உறுதிசெய்யுங்கள்.',

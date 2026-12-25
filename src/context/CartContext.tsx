@@ -22,6 +22,7 @@ type CartQuantities = Record<string, number>;
 interface CartContextValue {
   items: CartItemEntry[];
   totalItems: number;
+  totalPrice: number;
   isOpen: boolean;
   lastAddedId: string | null;
   getQuantity: (productId: string) => number;
@@ -178,6 +179,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [items]
   );
 
+  const totalPrice = useMemo(
+    () => items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
+    [items]
+  );
+
   const checkoutWhatsAppUrl = useMemo(
     () => buildWhatsAppUrl(buildCartWhatsAppMessage(items, lang)),
     [items, lang]
@@ -187,6 +193,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       items,
       totalItems,
+      totalPrice,
       isOpen,
       lastAddedId,
       getQuantity,
@@ -203,6 +210,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [
       items,
       totalItems,
+      totalPrice,
       isOpen,
       lastAddedId,
       getQuantity,

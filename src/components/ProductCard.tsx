@@ -112,13 +112,29 @@ const Footer = styled.div`
 const PackWrap = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 0.1rem;
+`;
+
+const PriceRow = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+`;
+
+const PriceTag = styled.span`
+  font-family: ${({ theme }) => theme.fonts.serif};
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.terracotta};
+  line-height: 1.15;
 `;
 
 const PackSize = styled.span`
-  font-family: ${({ theme }) => theme.fonts.serif};
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.ink};
+  font-family: ${({ theme }) => theme.fonts.sans};
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.inkMuted};
   line-height: 1.2;
 `;
 
@@ -245,7 +261,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <Footer>
           <PackWrap>
-            <PackSize>{product.packSize[lang]} {t('pack')}</PackSize>
+            <PriceRow>
+              <PriceTag>₹{product.price}</PriceTag>
+              <PackSize>{product.packSize[lang]} {t('pack')}</PackSize>
+            </PriceRow>
             <PackStatus $active={quantity > 0}>
               {quantity > 0 ? t('addedToCart') : t('tapToAdd')}
             </PackStatus>

@@ -314,12 +314,12 @@ const QtyValue = styled.span`
 `;
 
 const DrawerFooter = styled.div`
-  padding: 1.15rem 1.35rem 1.35rem;
+  padding: 1.15rem 1.35rem max(1.35rem, env(safe-area-inset-bottom));
   background: ${({ theme }) => theme.colors.bg};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.7rem;
 `;
 
 const SummaryRow = styled.div`
@@ -327,8 +327,14 @@ const SummaryRow = styled.div`
   align-items: center;
   justify-content: space-between;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   color: ${({ theme }) => theme.colors.ink};
+`;
+
+const TotalPriceValue = styled.span`
+  font-family: ${({ theme }) => theme.fonts.serif};
+  font-size: 1.18rem;
+  color: ${({ theme }) => theme.colors.terracotta};
 `;
 
 const FooterHint = styled.p`
@@ -358,6 +364,7 @@ export function CartDrawer() {
   const {
     items,
     totalItems,
+    totalPrice,
     isOpen,
     incrementItem,
     decrementItem,
@@ -475,7 +482,7 @@ export function CartDrawer() {
                           </span>
                         </ItemNameEn>
                         <ItemMeta>
-                          {product.packSize[lang]} {t('pack')}
+                          {product.packSize[lang]} {t('pack')} &middot; ₹{product.price} &times; {quantity} = <strong>₹{product.price * quantity}</strong>
                         </ItemMeta>
                       </ItemNames>
                       <RemoveBtn
@@ -526,6 +533,10 @@ export function CartDrawer() {
               <span>
                 {totalItems} {t(totalItems === 1 ? 'packSingular' : 'packPlural')}
               </span>
+            </SummaryRow>
+            <SummaryRow>
+              <span>{t('totalAmount')}</span>
+              <TotalPriceValue>₹{totalPrice}</TotalPriceValue>
             </SummaryRow>
             <FooterHint>{t('cartFooterHint', { brand })}</FooterHint>
             <WhatsAppButton
